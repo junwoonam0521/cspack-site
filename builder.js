@@ -53,7 +53,7 @@
   let uid = 0;
   const newText = (o) => ({ id: ++uid, type: 'text', face: 'front', x: 0.5, y: 0.45, rot: 0, size: 30, text: '회사 이름', font: 'gothic', bold: true, color: '#1d1f22', ...o });
   const fresh = () => {
-    const s = { liner: 'K', linerG: 200, inner: 'K', innerG: 180, mediumG: 120, board: 'B', paint: 'none', custom: '#e8b04a', tape: 'kraft',
+    const s = { liner: 'K', linerG: '', inner: '', innerG: '', mediumG: '', board: 'B', paint: 'none', custom: '#e8b04a', tape: 'kraft',
       l: 300, w: 200, h: 150, items: [], sel: null, view: '3d', yaw: ANGLES.iso[0], pitch: ANGLES.iso[1], spin: false, dims: true };
     return s;
   };
@@ -68,15 +68,21 @@
   const boardColor = () => state.paint === 'none' ? LINERS[state.liner].color : state.paint === 'custom' ? state.custom : PAINTS[state.paint];
   const faceDims = (f) => (f === 'front' || f === 'back') ? [state.l, state.h] : (f === 'left' || f === 'right') ? [state.w, state.h] : [state.l, state.w];
 
+  // Paper weights and the inner liner may be left 미정 (''); weight totals then stay 미정 too
+  const TBD = '미정';
+  const gTxt = (g, sp = ' ') => g ? `${g}${sp}g/m²` : TBD;
+  const innerName = () => state.inner ? LINERS[state.inner].name : TBD;
+  const paper = (name, g) => name === TBD && !g ? TBD : name === TBD ? `${TBD}, ${g}g/m²` : g ? `${name} ${g}g/m²` : `${name}, 평량 ${TBD}`;
   const calc = () => {
     const b = board(), t = b.t, { l, w, h } = state;
     const blankL = 2 * (l + w) + 35 + 4 * t;     // four panels + glue flap + allowance for board thickness
     const blankW = h + w + 2 * t;                // height + two half-width flaps + allowance
     const area = blankL * blankW / 1e6;
+    const known = state.linerG && state.innerG && state.mediumG;
     const liners = state.linerG + state.innerG + (b.layers.length === 2 ? state.innerG : 0);
     const medium = b.layers.reduce((s, k) => s + state.mediumG * FLUTE[k].take, 0);
-    const gsm = liners + medium;
-    return { t, outer: [l + 2 * t, w + 2 * t, h + 4 * t], blankL, blankW, area, gsm, weight: gsm * area };
+    const gsm = known ? liners + medium : null;
+    return { t, outer: [l + 2 * t, w + 2 * t, h + 4 * t], blankL, blankW, area, gsm, weight: known ? gsm * area : null };
   };
 
   /* ---------- Colour helpers ---------- */
@@ -325,15 +331,15 @@
   function renderSection(g, W, H, { dpr = 1 } = {}) {
     const b = board(), fl = b.layers.map((k) => ({ k, ...FLUTE[k] })), liner = 0.3, span = 30;
     const total = fl.reduce((s, f) => s + f.h, 0) + liner * (fl.length + 1);
-    const names = [`겉지  ${LINERS[state.liner].name} ${state.linerG}g/m²${state.paint !== 'none' ? ', 바탕 인쇄' : ''}`];
-    fl.forEach((f, i) => { names.push(`${f.k}골 골심지  ${state.mediumG}g/m²`); names.push(i < fl.length - 1 ? `중간지  ${LINERS[state.inner].name} ${state.innerG}g/m²` : `속지  ${LINERS[state.inner].name} ${state.innerG}g/m²`); });
+    const names = [`겉지  ${paper(LINERS[state.liner].name, state.linerG)}${state.paint !== 'none' ? ', 바탕 인쇄' : ''}`];
+    fl.forEach((f, i) => { names.push(`${f.k}골 골심지  ${gTxt(state.mediumG, '')}`); names.push(`${i < fl.length - 1 ? '중간지' : '속지'}  ${paper(innerName(), state.innerG)}`); });
     const fs = Math.round(clamp(W / dpr / 55, 10, 13) * dpr);
     g.font = `500 ${fs}px ${FONTS.gothic.css}`;
     const labelW = Math.max(...names.map((n) => g.measureText(n).width)) + 40 * dpr;
     const x0 = W * 0.1, dx = W * 0.07, dy = -H * 0.11;
     const s = Math.min(Math.min(W * 0.55, W - x0 - dx - labelW) / span, (H * 0.3) / total);
     const x1 = x0 + span * s, y0 = H * 0.5 - (total * s) / 2;
-    const outer = LINERS[state.liner].color, innerC = LINERS[state.inner].color, base = boardColor(), medium = '#a98258';
+    const outer = LINERS[state.liner].color, innerC = LINERS[state.inner || 'K'].color, base = boardColor(), medium = '#a98258';
     const T = (() => { let y = 0; return [liner, ...fl.flatMap((f) => [f.h, liner])].map((h) => { const r = [y, Math.max(h * s, h === liner ? 2.5 * dpr : 0)]; y += r[1]; return r; }); })();
     const bottom = y0 + T[T.length - 1][0] + T[T.length - 1][1];
 
@@ -482,14 +488,15 @@
       ['골 높이 (약)', fl.map((f) => `${f.h}mm`).join(' + ')],
       ['골 간격 (약)', fl.map((f) => `${f.pitch}mm`).join(' / ')],
       ['30cm당 골 수 (약)', fl.map((f) => `${f.per30}개`).join(' / ')],
-      ['겉지', `${LINERS[state.liner].full}, ${state.linerG} g/m²`],
+      ['겉지', `${LINERS[state.liner].full}, ${state.linerG ? gTxt(state.linerG) : '평량 ' + TBD}`],
     ];
-    if (dbl) rows.push(['중간지', `${LINERS[state.inner].full}, ${state.innerG} g/m²`]);
+    const innerRow = (state.inner ? LINERS[state.inner].full : TBD) + ', ' + (state.innerG ? gTxt(state.innerG) : '평량 ' + TBD);
+    if (dbl) rows.push(['중간지', innerRow]);
     rows.push(
-      ['속지', `${LINERS[state.inner].full}, ${state.innerG} g/m²`],
-      ['골심지', `${state.mediumG} g/m²`],
-      ['원단 평량 (약)', `${fmt(c.gsm)} g/m²`],
-      ['상자 무게 (약)', `${fmt(c.weight)} g`],
+      ['속지', innerRow],
+      ['골심지', gTxt(state.mediumG)],
+      ['원단 평량 (약)', c.gsm ? `${fmt(c.gsm)} g/m²` : `${TBD} (평량을 모두 고르면 계산)`],
+      ['상자 무게 (약)', c.weight ? `${fmt(c.weight)} g` : `${TBD} (평량을 모두 고르면 계산)`],
       ['바탕색', paint],
       ['테이프', TAPES[state.tape].name],
       ['인쇄 항목', state.items.length ? `${state.items.length}개` : '없음'],
@@ -499,7 +506,7 @@
   const printLines = () => state.items.map((it, i) => {
     const where = `가로 ${Math.round(it.x * 100)}%, 세로 ${Math.round(it.y * 100)}%${it.rot ? `, 회전 ${it.rot}°` : ''}`;
     return it.type === 'text'
-      ? `${i + 1}. ${FACES[it.face]}: 글자 "${(it.text || '').replace(/\n/g, ' / ')}", ${FONTS[it.font].name}${it.bold ? ' 굵게' : ''}, 높이 ${it.size}mm, ${it.color.toUpperCase()}, ${where}`
+      ? `${i + 1}. ${FACES[it.face]}: 글자 "${(it.text || '').replace(/\n/g, ' / ')}", ${FONTS[it.font].name}${it.bold ? ' 굵게' : ''}, 크기 ${it.size}mm, ${it.color.toUpperCase()}, ${where}`
       : `${i + 1}. ${FACES[it.face]}: 그림 ${it.name}, 너비 ${it.size}mm, ${where}`;
   });
   function renderSpecs() {
@@ -511,12 +518,12 @@
       ['골 높이', b.layers.map((k) => `약 ${FLUTE[k].h}mm`).join(' + ')],
       ['골 간격', b.layers.map((k) => `약 ${FLUTE[k].pitch}mm`).join(' / ')],
       ['30cm당 골 수', b.layers.map((k) => `약 ${FLUTE[k].per30}개`).join(' / ')],
-      ['원단 평량', `약 ${fmt(calc().gsm)} g/m²`],
+      ['원단 평량', calc().gsm ? `약 ${fmt(calc().gsm)} g/m²` : TBD],
     ].map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('');
     $('#pt-none + label').style.setProperty('--sw', LINERS[state.liner].color);
     const b2 = BOARDS[state.board];
     const size = `${state.l} × ${state.w} × ${state.h} mm, ${b2.label}`;
-    const msg = `박스 만들어 보기 시안: 겉지 ${LINERS[state.liner].name} ${state.linerG}g/m², 속지 ${LINERS[state.inner].name} ${state.innerG}g/m², 골심지 ${state.mediumG}g/m², 바탕색 ${PAINT_NAMES[state.paint]}, ${TAPES[state.tape].name === '없음' ? '테이프 없음' : TAPES[state.tape].name}` + (state.items.length ? `\n인쇄: ${printLines().join('\n')}` : '');
+    const msg = `박스 만들어 보기 시안: 겉지 ${paper(LINERS[state.liner].name, state.linerG)}, 속지 ${paper(innerName(), state.innerG)}, 골심지 ${gTxt(state.mediumG, '')}, 바탕색 ${PAINT_NAMES[state.paint]}, ${TAPES[state.tape].name === '없음' ? '테이프 없음' : TAPES[state.tape].name}` + (state.items.length ? `\n인쇄: ${printLines().join('\n')}` : '');
     $('#to-quote').href = `index.html?size=${encodeURIComponent(size)}&msg=${encodeURIComponent(msg)}#quote`;
   }
 
@@ -547,7 +554,7 @@
     if (it.type === 'text') { F('it-text').value = it.text; F('it-font').value = it.font; F('it-bold').checked = it.bold; F('it-color').value = it.color; }
     const [fw, fh] = faceDims(it.face);
     F('it-size').max = Math.round(Math.max(fw, fh)); F('it-size').value = it.size;
-    F('it-size-label').textContent = it.type === 'text' ? '글자 높이' : '그림 너비';
+    F('it-size-label').textContent = it.type === 'text' ? '글자 크기' : '그림 너비';
     F('it-size-out').textContent = `${it.size} mm`;
     F('it-rot').value = it.rot; F('it-rot-out').textContent = `${it.rot}°`;
   }
@@ -605,7 +612,7 @@
   const INK = '#1d1f22', PAPER = '#ffffff';
   const fitInk = () => { const dark = lum(boardColor()) < 0.4; state.items.forEach((it) => { if (it.type === 'text' && (it.color === INK || it.color === PAPER)) it.color = dark ? PAPER : INK; }); syncEditor(); };
   radios('liner', 'liner'); radios('board', 'board'); radios('paint', 'paint', fitInk); radios('tape', 'tape');
-  [['liner-g', 'linerG'], ['inner-g', 'innerG'], ['medium-g', 'mediumG']].forEach(([id, k]) => F(id).addEventListener('change', (e) => { state[k] = +e.target.value; update(null); }));
+  [['liner-g', 'linerG'], ['inner-g', 'innerG'], ['medium-g', 'mediumG']].forEach(([id, k]) => F(id).addEventListener('change', (e) => { state[k] = e.target.value ? +e.target.value : ''; update(null); }));
   F('inner').addEventListener('change', (e) => { state.inner = e.target.value; update(null); });
   F('paint-custom').addEventListener('input', (e) => {
     state.custom = e.target.value; state.paint = 'custom'; F('pt-custom').checked = true;
