@@ -370,7 +370,6 @@ html:not(.js) .statement .w { opacity: 1; }
   .hero { min-height: 0; padding-block: calc(var(--nav-h) + var(--space-xl)) var(--space-2xl); }
   .float-box--soft { display: none; }
   /* stacked hero: the text runs full width, so only the corner shape stays */
-  .float-box--mid { display: none; }
   .float-box--corner { left: auto; right: var(--space-sm); top: calc(var(--nav-h) + var(--space-xs)); }
   .quote .form { padding: var(--space-lg); }
   .where::before { inset: 0 0 50% 0; }
@@ -467,3 +466,15 @@ html:not(.js) .statement .w { opacity: 1; }
 .field__req { margin-left: var(--space-3xs); font-family: var(--font-label); font-size: var(--text-xs); color: var(--color-blue); }
 .field__err { margin: var(--space-2xs) 0 0; font-family: var(--font-label); font-size: var(--text-xs); line-height: 1.45; color: var(--color-error); }
 .field input[aria-invalid]:focus-visible { box-shadow: 0 0 0 4px color-mix(in oklch, var(--color-error) 25%, transparent); }
+
+/* Stacked hero (tablet, narrow PC): boxes sit in the free space right of the copy, above the calculator */
+@media (max-width: 60rem) and (min-width: 40.0625rem) {
+  .float-box--m2 { left: max(380px, 58%); top: 150px; width: 96px; }
+  .float-box--m1 { left: max(470px, 80%); top: 300px; }
+  .float-box--low { display: block; left: max(530px, 86%); top: 455px; }
+}
+/* Phone: a small column of boxes down the right edge, beside the headline and intro */
+@media (max-width: 40rem) {
+  .float-box--m2 { left: auto; right: 24px; top: 172px; width: 52px; }
+  .float-box--m1 { left: auto; right: 14px; top: 262px; width: 36px; }
+}
