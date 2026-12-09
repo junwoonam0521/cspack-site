@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>박스 만들어 보기 | CSPACK 씨에스팩</title>
+<meta name="description" content="원단, 골, 색, 크기, 인쇄를 골라 골판지 상자를 입체로 미리 보고, 제원이 담긴 이미지로 저장합니다.">
+<link rel="icon" href="logo-mark.png" type="image/png">
+<link rel="apple-touch-icon" href="logo-mark.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,500..800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;1,8..60,400&family=Black+Han+Sans&family=Noto+Serif+KR:wght@400;700&family=IBM+Plex+Sans+KR:wght@500;700&family=Nanum+Pen+Script&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="builder.css">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body class="maker-page">
+<svg class="sprite" width="0" height="0" aria-hidden="true" focusable="false">
+  <defs>
+    <linearGradient id="csb-blue" x1="0" y1="0" x2="0.35" y2="1"><stop offset="0" style="stop-color: var(--color-sky)"/><stop offset="0.55" style="stop-color: var(--color-blue)"/><stop offset="1" style="stop-color: var(--color-blue-deep)"/></linearGradient>
+    <linearGradient id="csb-gray" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color: color-mix(in oklch, var(--color-gray) 60%, var(--color-paper))"/><stop offset="1" style="stop-color: var(--color-gray)"/></linearGradient>
+    <symbol id="cs-box" viewBox="0 0 125 141">
+      <g fill="none" stroke-width="14" stroke-linejoin="miter" stroke-miterlimit="10">
+        <path stroke="url(#csb-blue)" d="M92.5 24.5 62.5 8 8 38V103L58 130.5M8 38 58 65.5"/>
+        <path stroke="url(#csb-gray)" d="M99.6 28.4 117 38V103L67 130.5M117 38 67.1 65.6"/>
+        <path class="csb-stem" d="M62.5 76V116"/>
+      </g>
+    </symbol>
+  </defs>
+</svg>
+<a class="skip" href="#main">본문으로 건너뛰기</a>
+
+<div class="nav-wrap" id="nav">
+  <div class="progress" aria-hidden="true"></div>
+  <div class="container">
+    <nav class="nav" aria-label="주 메뉴">
+      <a class="brand" href="index.html" aria-label="CSPACK 씨에스팩, 첫 화면으로"><img class="brand__logo" src="logo.png" width="318" height="141" alt="CSPACK Box Manufacturer"></a>
+      <ul id="menu">
+        <li><a href="index.html#products">만드는 상자</a></li>
+        <li><a href="index.html#flutes">골 종류</a></li>
+        <li><a href="index.html#process">주문 과정</a></li>
+        <li><a href="index.html#where">오시는 길</a></li>
+        <li class="menu-only"><a href="index.html#quote">견적 문의</a></li>
+      </ul>
+      <div class="nav__end">
+        <a class="btn" href="index.html#quote">견적 문의</a>
+        <a class="btn-maker" aria-label="박스 만들어 보기" href="builder.html" aria-current="page" data-magnetic><span class="btn-maker__shine" aria-hidden="true"></span><svg class="btn-maker__icon" viewBox="0 0 125 141" aria-hidden="true" focusable="false"><use href="#cs-box"/></svg><span class="btn-maker__long" aria-hidden="true">박스 만들어 보기</span><span class="btn-maker__short" aria-hidden="true">박스 만들기</span><span class="btn-maker__tag" aria-hidden="true">3D</span></a>
+        <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu" aria-label="메뉴 열기"><span></span><span></span><span></span></button>
+      </div>
+    </nav>
+  </div>
+</div>
+
+<main id="main">
+
+  <section class="maker-head">
+    <div class="hero__waves" aria-hidden="true"><span class="flute-bg"></span></div>
+    <span class="float-box" aria-hidden="true" style="--x: 86%; --y: 30%; --s: 70px; --d: -1s"><svg viewBox="0 0 125 141"><use href="#cs-box"/></svg></span>
+    <span class="float-box float-box--soft" aria-hidden="true" style="--x: 70%; --y: 70%; --s: 36px; --d: -3s"><svg viewBox="0 0 125 141"><use href="#cs-box"/></svg></span>
+    <div class="container maker-head__grid">
+      <div>
+        <h1>박스 <em>만들어 보기</em></h1>
+        <p class="lead">원단과 골, 색, 크기, 인쇄를 고르면 상자가 바로 바뀝니다. 다 만들면 제원이 담긴 이미지로 저장하세요.</p>
+      </div>
+      <p class="note">화면의 상자는 참고용 시뮬레이션입니다. 실제 사양과 단가는 견적 때 확정합니다.</p>
+    </div>
+  </section>
+
+  <section class="maker" aria-label="박스 만들기">
+    <div class="container maker__grid">
+
+      <!-- Viewer: 3D, dieline, cross-section -->
+      <div class="viewer">
+        <div class="viewer__card">
+          <div class="viewer__bar">
+            <div class="tabs" role="tablist" aria-label="보기 방식">
+              <button type="button" role="tab" id="tab-3d" aria-selected="true" aria-controls="stage-wrap" data-view="3d">입체</button>
+              <button type="button" role="tab" id="tab-flat" aria-selected="false" aria-controls="stage-wrap" data-view="flat">전개도</button>
+              <button type="button" role="tab" id="tab-section" aria-selected="false" aria-controls="stage-wrap" data-view="section">단면</button>
+            </div>
+            <div class="viewer__tools" data-tools="3d">
+              <button type="button" class="chip" data-angle="iso">비스듬히</button>
+              <button type="button" class="chip" data-angle="front">정면</button>
+              <button type="button" class="chip" data-angle="side">옆면</button>
+              <button type="button" class="chip" data-angle="top">위에서</button>
+              <label class="toggle"><input type="checkbox" id="spin"> 천천히 돌리기</label>
+              <label class="toggle"><input type="checkbox" id="show-dims" checked> 치수</label>
+            </div>
+          </div>
+          <div class="stage" id="stage-wrap" role="tabpanel" aria-labelledby="tab-3d" data-view="3d">
+            <canvas id="stage" role="img" aria-label="만든 상자를 입체로 보여 주는 그림"></canvas>
+            <p class="stage__hint" id="stage-hint">끌어서 돌려 보세요</p>
+          </div>
+        </div>
+        <div class="viewer__actions">
+          <button class="btn" type="button" id="save-img">이미지로 저장</button>
+          <a class="btn btn--quiet" id="to-quote" href="index.html#quote">이 상자로 견적 문의</a>
+          <button class="btn btn--quiet" type="button" id="reset">처음 상태로</button>
+          <p class="viewer__status" id="status" aria-live="polite"></p>
+        </div>
+        <details class="specs-box">
+          <summary>제원 전체 보기</summary>
+          <dl class="specs" id="specs" aria-label="현재 제원"></dl>
+        </details>
+      </div>
+
+      <!-- Controls -->
+      <form class="panel" id="panel" novalidate>
+
+        <fieldset class="step">
+          <legend><span class="step__no">1</span>원단</legend>
+          <div class="step__body">
+            <p class="step__label">겉지 (상자 바깥 면)</p>
+            <div class="cards" id="liners">
+              <input type="radio" name="liner" id="ln-k" value="K" checked><label for="ln-k"><span class="sw" style="--sw: #b98b5b"></span><b>K지</b><small>크라프트, 가장 흔한 황색 원단</small></label>
+              <input type="radio" name="liner" id="ln-s" value="S"><label for="ln-s"><span class="sw" style="--sw: #a68d72"></span><b>S지</b><small>재생 원단, 회갈색</small></label>
+              <input type="radio" name="liner" id="ln-w" value="W"><label for="ln-w"><span class="sw" style="--sw: #efebe3"></span><b>W지</b><small>백색 표면, 인쇄가 선명</small></label>
+            </div>
+            <div class="grid2">
+              <div class="field"><label for="liner-g">겉지 평량</label>
+                <select id="liner-g"><option value="180">180 g/m²</option><option value="200" selected>200 g/m²</option><option value="250">250 g/m²</option><option value="300">300 g/m²</option></select></div>
+              <div class="field"><label for="medium-g">골심지 평량</label>
+                <select id="medium-g"><option value="120" selected>120 g/m²</option><option value="150">150 g/m²</option><option value="180">180 g/m²</option></select></div>
+              <div class="field"><label for="inner">속지 (상자 안쪽 면)</label>
+                <select id="inner"><option value="K" selected>K지 (크라프트)</option><option value="S">S지 (재생 원단)</option></select></div>
+              <div class="field"><label for="inner-g">속지 평량</label>
+                <select id="inner-g"><option value="150">150 g/m²</option><option value="180" selected>180 g/m²</option><option value="200">200 g/m²</option></select></div>
+            </div>
+          </div>
+        </fieldset>
+
+        <fieldset class="step">
+          <legend><span class="step__no">2</span>골과 두께</legend>
+          <div class="step__body">
+            <div class="seg"><div class="seg__row" id="boards">
+              <input type="radio" name="board" id="bd-e" value="E"><label for="bd-e">E골</label>
+              <input type="radio" name="board" id="bd-b" value="B" checked><label for="bd-b">B골</label>
+              <input type="radio" name="board" id="bd-c" value="C"><label for="bd-c">C골</label>
+              <input type="radio" name="board" id="bd-a" value="A"><label for="bd-a">A골</label>
+              <input type="radio" name="board" id="bd-eb" value="EB"><label for="bd-eb">EB 이중골</label>
+              <input type="radio" name="board" id="bd-bb" value="BB"><label for="bd-bb">BB 이중골</label>
+              <input type="radio" name="board" id="bd-ab" value="AB"><label for="bd-ab">AB 이중골</label>
+            </div></div>
+            <dl class="flute-info" id="flute-info"></dl>
+            <p class="note">두께와 골 규격은 업계에서 흔히 쓰는 대략값입니다.</p>
+          </div>
+        </fieldset>
+
+        <fieldset class="step">
+          <legend><span class="step__no">3</span>색상</legend>
+          <div class="step__body">
+            <p class="step__label">바탕색</p>
+            <div class="swatches" id="paints">
+              <input type="radio" name="paint" id="pt-none" value="none" checked><label for="pt-none" class="sw-none" style="--sw: #b98b5b" title="원단색 그대로"><span>원단</span><span class="visually-hidden">원단색 그대로</span></label>
+              <input type="radio" name="paint" id="pt-white" value="white"><label for="pt-white" style="--sw: #f7f7f4" title="흰색"><span class="visually-hidden">흰색</span></label>
+              <input type="radio" name="paint" id="pt-black" value="black"><label for="pt-black" style="--sw: #1d1f22" title="검정"><span class="visually-hidden">검정</span></label>
+              <input type="radio" name="paint" id="pt-navy" value="navy"><label for="pt-navy" style="--sw: #053f64" title="남색"><span class="visually-hidden">남색</span></label>
+              <input type="radio" name="paint" id="pt-blue" value="blue"><label for="pt-blue" style="--sw: #1a6c99" title="파랑"><span class="visually-hidden">파랑</span></label>
+              <input type="radio" name="paint" id="pt-sky" value="sky"><label for="pt-sky" style="--sw: #23a9d8" title="하늘색"><span class="visually-hidden">하늘색</span></label>
+              <input type="radio" name="paint" id="pt-red" value="red"><label for="pt-red" style="--sw: #c8332d" title="빨강"><span class="visually-hidden">빨강</span></label>
+              <input type="radio" name="paint" id="pt-green" value="green"><label for="pt-green" style="--sw: #2f7d4f" title="초록"><span class="visually-hidden">초록</span></label>
+              <input type="radio" name="paint" id="pt-custom" value="custom"><label for="pt-custom" class="sw-custom" style="--sw: #e8b04a" title="직접 고른 색"><span class="visually-hidden">직접 고른 색</span></label>
+              <input type="color" id="paint-custom" value="#e8b04a" aria-label="바탕색 직접 고르기">
+            </div>
+            <p class="step__label">테이프</p>
+            <div class="seg"><div class="seg__row">
+              <input type="radio" name="tape" id="tp-none" value="none"><label for="tp-none">없음</label>
+              <input type="radio" name="tape" id="tp-clear" value="clear"><label for="tp-clear">투명</label>
+              <input type="radio" name="tape" id="tp-kraft" value="kraft" checked><label for="tp-kraft">크라프트</label>
+              <input type="radio" name="tape" id="tp-white" value="white"><label for="tp-white">흰색</label>
+            </div></div>
+          </div>
+        </fieldset>
+
+        <fieldset class="step">
+          <legend><span class="step__no">4</span>크기</legend>
+          <div class="step__body">
+            <p class="step__label">상자 형식: A형 일반 상자 (RSC). 규격을 mm로 넣으세요.</p>
+            <div class="grid3">
+              <div class="field"><label for="d-l">가로</label><input id="d-l" type="number" inputmode="numeric" min="50" max="1500" value="300"></div>
+              <div class="field"><label for="d-w">세로</label><input id="d-w" type="number" inputmode="numeric" min="50" max="1500" value="200"></div>
+              <div class="field"><label for="d-h">높이</label><input id="d-h" type="number" inputmode="numeric" min="20" max="1500" value="150"></div>
+            </div>
+            <p class="step__label">우체국 택배상자 크기로 바로 넣기 (참고)</p>
+            <div class="presets" id="presets"></div>
+          </div>
+        </fieldset>
+
+        <fieldset class="step">
+          <legend><span class="step__no">5</span>인쇄 (글자와 그림)</legend>
+          <div class="step__body">
+            <div class="add-row">
+              <button type="button" class="btn btn--quiet" id="add-text">글자 추가</button>
+              <span class="file-btn"><input type="file" id="add-img" accept="image/png,image/jpeg,image/webp,image/svg+xml,image/gif"><label for="add-img" class="btn btn--quiet">그림 첨부</label></span>
+            </div>
+            <ul class="layers" id="layers" aria-label="인쇄 항목"></ul>
+
+            <div class="editor" id="editor" hidden>
+              <div class="face-wrap">
+                <canvas id="face-canvas" aria-label="고른 면을 펼쳐 본 그림. 항목을 끌어서 옮길 수 있습니다." role="img"></canvas>
+                <small class="note">면 위의 글자나 그림을 끌어서 옮기세요.</small>
+              </div>
+              <div class="field"><label for="it-face">인쇄할 면</label>
+                <select id="it-face"><option value="front">앞면</option><option value="back">뒷면</option><option value="left">왼쪽 옆면</option><option value="right">오른쪽 옆면</option><option value="top">윗면</option></select></div>
+              <div class="field only-text"><label for="it-text">글자</label><textarea id="it-text" rows="2"></textarea></div>
+              <div class="grid2 only-text">
+                <div class="field"><label for="it-font">글씨체</label>
+                  <select id="it-font"><option value="gothic">고딕</option><option value="serif">명조</option><option value="display">굵은 제목체</option><option value="latin">영문 고딕</option><option value="hand">손글씨</option></select></div>
+                <div class="field"><label for="it-color">글자색</label><input id="it-color" type="color" value="#1d1f22"></div>
+              </div>
+              <label class="toggle only-text"><input type="checkbox" id="it-bold"> 굵게</label>
+              <div class="range"><div class="range__top"><label for="it-size" id="it-size-label">글자 높이</label><output for="it-size" id="it-size-out"></output></div><input type="range" id="it-size" min="5" max="400" step="1"></div>
+              <div class="range"><div class="range__top"><label for="it-x">가로 위치</label><output for="it-x" id="it-x-out"></output></div><input type="range" id="it-x" min="0" max="100" step="0.5"></div>
+              <div class="range"><div class="range__top"><label for="it-y">세로 위치</label><output for="it-y" id="it-y-out"></output></div><input type="range" id="it-y" min="0" max="100" step="0.5"></div>
+              <div class="range"><div class="range__top"><label for="it-rot">회전</label><output for="it-rot" id="it-rot-out"></output></div><input type="range" id="it-rot" min="-180" max="180" step="1"></div>
+              <div class="add-row">
+                <button type="button" class="chip" id="it-center">가운데로</button>
+                <button type="button" class="chip" id="it-del">이 항목 지우기</button>
+              </div>
+            </div>
+          </div>
+        </fieldset>
+
+      </form>
+    </div>
+  </section>
+
+</main>
+
+<footer class="foot">
+  <div class="container">
+    <div class="foot__top">
+      <span class="brand brand--large"><img class="brand__logo" src="logo.png" width="318" height="141" alt="CSPACK Box Manufacturer"><span class="brand__ko">주식회사 씨에스팩</span></span>
+      <p class="foot__sign">좋은 상자로 물건을 지키겠습니다. 씨에스팩 드림.</p>
+    </div>
+    <dl class="foot__legal">
+      <div><dt>상호</dt><dd>주식회사 씨에스팩 (CSPACK)</dd></div>
+      <div><dt>대표자</dt><dd>최지훈</dd></div>
+      <div><dt>사업자등록번호</dt><dd>153-88-00073</dd></div>
+      <div><dt>주소</dt><dd>(17554) 경기도 안성시 원곡면 원암로 142-15</dd></div>
+    </dl>
+  </div>
+</footer>
+
+<a class="to-top" href="#main" aria-label="맨 위로"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 19V5M5 12l7-7 7 7"/></svg></a>
+
+<script src="logo-data.js"></script>
+<script src="handoff.js"></script>
+<script src="builder.js"></script>
+</body>
+</html>

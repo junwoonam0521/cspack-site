@@ -1,0 +1,6 @@
+# Review bundles, rebuilt from the sources
+cspack-draft-*.html
+cspack-draft-*.zip
+# Tool folders
+.hallmark/
+.playwright-mcp/

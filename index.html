@@ -1,0 +1,576 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CSPACK 씨에스팩 | 안성 골판지 박스 제조</title>
+<meta name="description" content="경기도 안성시 원곡면의 골판지 박스 제조 공장, 주식회사 씨에스팩. 규격을 알려 주시면 인쇄 상자와 맞춤 상자를 견적해 드립니다.">
+<link rel="icon" href="logo-mark.png" type="image/png">
+<link rel="apple-touch-icon" href="logo-mark.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,500..800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;1,8..60,400&family=Black+Han+Sans&family=Noto+Serif+KR:wght@400&family=IBM+Plex+Sans+KR:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+<svg class="sprite" width="0" height="0" aria-hidden="true" focusable="false">
+  <defs>
+    <linearGradient id="csb-blue" x1="0" y1="0" x2="0.35" y2="1"><stop offset="0" style="stop-color: var(--color-sky)"/><stop offset="0.55" style="stop-color: var(--color-blue)"/><stop offset="1" style="stop-color: var(--color-blue-deep)"/></linearGradient>
+    <linearGradient id="csb-gray" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color: color-mix(in oklch, var(--color-gray) 60%, var(--color-paper))"/><stop offset="1" style="stop-color: var(--color-gray)"/></linearGradient>
+    <!-- The box from the CSPACK logo, without the letters -->
+    <symbol id="cs-box" viewBox="0 0 125 141">
+      <g fill="none" stroke-width="14" stroke-linejoin="miter" stroke-miterlimit="10">
+        <path stroke="url(#csb-blue)" d="M92.5 24.5 62.5 8 8 38V103L58 130.5M8 38 58 65.5"/>
+        <path stroke="url(#csb-gray)" d="M99.6 28.4 117 38V103L67 130.5M117 38 67.1 65.6"/>
+        <path class="csb-stem" d="M62.5 76V116"/>
+      </g>
+    </symbol>
+  </defs>
+</svg>
+<a class="skip" href="#main">본문으로 건너뛰기</a>
+
+<div class="nav-wrap" id="nav">
+  <div class="progress" aria-hidden="true"></div>
+  <div class="container">
+    <nav class="nav" aria-label="주 메뉴">
+      <a class="brand" href="#top" aria-label="CSPACK 씨에스팩, 맨 위로"><img class="brand__logo" src="logo.png" width="318" height="141" alt="CSPACK Box Manufacturer"></a>
+      <ul id="menu">
+        <li><a href="#products">만드는 상자</a></li>
+        <li><a href="#flutes">골 종류</a></li>
+        <li><a href="#process">주문 과정</a></li>
+        <li><a href="#where">오시는 길</a></li>
+        <li class="menu-only"><a href="#quote">견적 문의</a></li>
+      </ul>
+      <div class="nav__end">
+        <a class="btn" href="#quote" data-magnetic>견적 문의</a>
+        <a class="btn-maker" aria-label="박스 만들어 보기" href="builder.html" data-magnetic><span class="btn-maker__shine" aria-hidden="true"></span><svg class="btn-maker__icon" viewBox="0 0 125 141" aria-hidden="true" focusable="false"><use href="#cs-box"/></svg><span class="btn-maker__long" aria-hidden="true">박스 만들어 보기</span><span class="btn-maker__short" aria-hidden="true">박스 만들기</span><span class="btn-maker__tag" aria-hidden="true">3D</span></a>
+        <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu" aria-label="메뉴 열기"><span></span><span></span><span></span></button>
+      </div>
+    </nav>
+  </div>
+</div>
+
+<main id="main">
+
+  <!-- Hero: Counter -->
+  <section class="hero" id="top">
+    <div class="hero__bg" aria-hidden="true">
+      <span class="blob blob--1"></span>
+      <span class="blob blob--2"></span>
+      <span class="blob blob--3"></span>
+      <div class="hero__waves"><span class="flute-bg"></span></div>
+      <span class="float-box" style="--x: 47%; --y: 14%; --s: 54px; --d: 0s; --k: -0.18"><svg viewBox="0 0 125 141"><use href="#cs-box"/></svg></span>
+      <span class="float-box" style="--x: 88%; --y: 8%; --s: 34px; --d: -2s; --k: -0.32"><svg viewBox="0 0 125 141"><use href="#cs-box"/></svg></span>
+      <span class="float-box" style="--x: 40%; --y: 80%; --s: 88px; --d: -4s; --k: -0.1"><svg viewBox="0 0 125 141"><use href="#cs-box"/></svg></span>
+      <span class="float-box float-box--soft" style="--x: 4%; --y: 18%; --s: 28px; --d: -1s; --k: -0.4"><svg viewBox="0 0 125 141"><use href="#cs-box"/></svg></span>
+      <span class="float-box float-box--soft" style="--x: 94%; --y: 86%; --s: 64px; --d: -3s; --k: -0.24"><svg viewBox="0 0 125 141"><use href="#cs-box"/></svg></span>
+    </div>
+    <div class="container hero__grid">
+      <div>
+        <h1 aria-label="골판지 박스, 공장에서 바로"><span class="line" aria-hidden="true"><span>골판지 박스,</span></span><span class="line" aria-hidden="true"><span>공장에서 <em>바로</em></span></span></h1>
+        <p class="lead hero__in" style="--i: 3">안성 원곡면 공장에서 인쇄하고 접어 납품하는 맞춤 골판지 상자.</p>
+        <div class="hero__actions hero__in" style="--i: 4">
+          <a class="btn" href="#quote" data-magnetic>견적 문의하기</a>
+          <a class="btn btn--quiet" href="#products" data-magnetic>만드는 상자 보기</a>
+        </div>
+        <dl class="facts hero__in" style="--i: 5">
+          <div><dt>설립</dt><dd><span data-count="2015">2015</span>년</dd></div>
+          <div><dt>공장 위치</dt><dd>안성 원곡면</dd></div>
+          <div><dt>제작</dt><dd>인쇄 상자</dd></div>
+        </dl>
+      </div>
+
+      <form class="sheet hero__in" id="sheet" aria-labelledby="sheet-title" style="--i: 2">
+        <div class="sheet__head">
+          <h2 id="sheet-title">만들 상자의 규격</h2>
+          <small class="note">단위 mm</small>
+        </div>
+        <div class="sheet__dims">
+          <div class="field"><label for="d-l">가로</label><input id="d-l" name="l" type="number" inputmode="numeric" min="50" max="1500" value="300"></div>
+          <div class="field"><label for="d-w">세로</label><input id="d-w" name="w" type="number" inputmode="numeric" min="50" max="1500" value="200"></div>
+          <div class="field"><label for="d-h">높이</label><input id="d-h" name="h" type="number" inputmode="numeric" min="20" max="1500" value="150"></div>
+        </div>
+        <fieldset class="seg field">
+          <legend>골 종류</legend>
+          <div class="seg__row">
+            <input type="radio" name="flute" id="f-e" value="1.5"><label for="f-e">E골</label>
+            <input type="radio" name="flute" id="f-b" value="3" checked><label for="f-b">B골</label>
+            <input type="radio" name="flute" id="f-a" value="5"><label for="f-a">A골</label>
+            <input type="radio" name="flute" id="f-ab" value="8"><label for="f-ab">AB 이중골</label>
+          </div>
+        </fieldset>
+        <div class="result" aria-live="polite">
+          <table>
+            <tbody>
+              <tr class="big"><th scope="row">펼친 원단 크기</th><td><span data-out="blank">1,047 × 356</span><span class="unit">mm</span></td></tr>
+              <tr><th scope="row">상자 형태</th><td>A형 일반 상자</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="sheet__foot">
+          <small class="note">참고용 계산입니다. 실제 치수는 견적 때 확정합니다.</small>
+          <div class="sheet__btns">
+            <a class="btn" href="builder.html" data-maker>입체로 만들어 보기</a>
+            <a class="btn btn--quiet" href="#quote" data-carry>이 규격으로 문의</a>
+          </div>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <!-- Products: contents as rows -->
+  <section class="products" id="products">
+    <div class="container">
+      <div class="products__head opens">
+        <h2>만드는 상자</h2>
+        <p class="note">예시 품목입니다. 실제 생산 품목으로 바꿔 넣으세요.</p>
+      </div>
+      <ul class="rows">
+        <li class="lead-row">
+          <span class="kind">기본</span>
+          <div>
+            <h3>A형 일반 상자</h3>
+            <p>위아래 날개가 맞닿는 가장 흔한 외박스. 택배와 물류에 씁니다.</p>
+          </div>
+          <figure class="slot" data-slot="product" data-alt="공장에서 쌓아 둔 A형 골판지 상자">
+            <img src="images/box-a-type.jpg" width="901" height="775" alt="펼친 골판지 원단 더미 위에 놓인 열린 A형 상자" loading="lazy" style="object-position: 50% 40%">
+            <span>제품 사진 자리<br>가로 4 : 세로 3, 1600px 이상</span>
+          </figure>
+        </li>
+        <li>
+          <span class="kind">인쇄</span>
+          <h3>인쇄 상자</h3>
+          <p>회사 로고, 품명, 취급 표시를 상자 겉면에 찍어 드립니다.</p>
+        </li>
+        <li>
+          <span class="kind">맞춤</span>
+          <h3>다이컷 상자</h3>
+          <p>모양대로 따낸 원단을 접어 조립하는 상자. 선물·판매용에 맞습니다.</p>
+        </li>
+        <li class="thumb-row">
+          <span class="kind">내장</span>
+          <div>
+            <h3>칸막이와 받침</h3>
+            <p>병, 부품처럼 부딪히면 안 되는 물건을 칸칸이 나눠 담습니다.</p>
+          </div>
+          <figure class="slot slot--thumb" data-slot="divider" data-alt="칸막이가 접혀 들어간 골판지 상자">
+            <img src="images/box-divider.jpg" width="960" height="720" alt="칸막이가 접혀 들어간 골판지 상자 내부" loading="lazy">
+            <span>칸막이 제품 사진 자리</span>
+          </figure>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- Keyword band -->
+  <div class="bands" aria-hidden="true">
+    <div class="band band--blue"><div class="band__track">
+      <span>A형 일반 상자</span><i></i><span>인쇄 상자</span><i></i><span>다이컷 상자</span><i></i><span>칸막이와 받침</span><i></i>
+      <span>A형 일반 상자</span><i></i><span>인쇄 상자</span><i></i><span>다이컷 상자</span><i></i><span>칸막이와 받침</span><i></i>
+    </div></div>
+    <div class="band band--sky"><div class="band__track">
+      <span>E골</span><i></i><span>B골</span><i></i><span>A골</span><i></i><span>AB 이중골</span><i></i><span>안성 원곡면 공장</span><i></i>
+      <span>E골</span><i></i><span>B골</span><i></i><span>A골</span><i></i><span>AB 이중골</span><i></i><span>안성 원곡면 공장</span><i></i>
+    </div></div>
+  </div>
+
+  <!-- Statement -->
+  <section class="statement">
+    <span class="flute-bg" aria-hidden="true"></span>
+    <div class="container cols">
+      <p data-words>상자는 담을 물건이 정합니다. 그래서 저희는 규격부터 여쭙니다.</p>
+    </div>
+  </section>
+
+  <!-- Flutes: photo beside rows -->
+  <section class="flutes" id="flutes">
+    <div class="container flutes__grid">
+      <figure class="slot" data-slot="flutes" data-alt="두께와 색이 다른 골판지 원단을 겹쳐 쌓은 모습">
+        <img src="images/board-flutes.jpg" width="1600" height="1200" alt="두께와 색이 다른 골판지 원단을 겹쳐 쌓은 모습" loading="lazy">
+        <span>원단 샘플 사진 자리</span>
+      </figure>
+      <div>
+        <h2 class="opens">골 종류</h2>
+        <p class="lead">골의 높이에 따라 상자의 두께와 버티는 힘이 달라집니다.</p>
+        <table class="flute-table">
+          <thead><tr><th scope="col">골</th><th scope="col">두께</th><th scope="col">주로 쓰는 곳</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">E골</th><td class="num">약 1.5mm<span class="thick" style="--t: 1.5" aria-hidden="true"></span></td><td>작은 상자, 인쇄가 깔끔해야 할 때</td></tr>
+            <tr><th scope="row">B골</th><td class="num">약 3mm<span class="thick" style="--t: 3" aria-hidden="true"></span></td><td>가장 흔한 택배 상자</td></tr>
+            <tr><th scope="row">A골</th><td class="num">약 5mm<span class="thick" style="--t: 5" aria-hidden="true"></span></td><td>완충이 더 필요한 상자</td></tr>
+            <tr><th scope="row">AB골</th><td class="num">약 8mm<span class="thick" style="--t: 8" aria-hidden="true"></span></td><td>무겁거나 높이 쌓는 상자</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- Quote form -->
+  <section class="quote" id="quote">
+    <div class="container quote__grid">
+      <div>
+        <h2>견적 문의</h2>
+        <p class="lead">아래 네 가지만 알면 견적을 낼 수 있습니다.</p>
+        <ul class="checklist">
+          <li>상자 규격 (가로, 세로, 높이)</li>
+          <li>필요한 수량</li>
+          <li>인쇄 여부와 색 수</li>
+          <li>원하는 납기</li>
+        </ul>
+      </div>
+      <form class="form" data-endpoint="" novalidate>
+        <div class="field"><label for="q-co">회사명</label><input id="q-co" name="company" autocomplete="organization"></div>
+        <div class="field"><label for="q-name">담당자</label><input id="q-name" name="name" autocomplete="name"></div>
+        <div class="field"><label for="q-tel">연락처</label><input id="q-tel" name="tel" type="tel" autocomplete="tel" required></div>
+        <div class="field"><label for="q-qty">수량</label><input id="q-qty" name="qty" inputmode="numeric" placeholder="예: 1,000개"></div>
+        <div class="field wide"><label for="q-size">상자 규격</label><input id="q-size" name="size" placeholder="가로 × 세로 × 높이 mm, 골 종류"></div>
+        <fieldset class="seg field wide">
+          <legend>인쇄</legend>
+          <div class="seg__row">
+            <input type="radio" name="print" id="p-0" value="무인쇄" checked><label for="p-0">무인쇄</label>
+            <input type="radio" name="print" id="p-1" value="1도"><label for="p-1">1도</label>
+            <input type="radio" name="print" id="p-2" value="2도"><label for="p-2">2도</label>
+            <input type="radio" name="print" id="p-3" value="3도"><label for="p-3">3도</label>
+          </div>
+        </fieldset>
+        <div class="field wide"><label for="q-msg">요청 사항</label><textarea id="q-msg" name="message"></textarea></div>
+        <div class="field wide attach" id="attach">
+          <span class="attach__title" id="attach-title">참고 이미지 <small>도면, 사진, 기존 상자, 로고 등. JPG·PNG·WEBP·GIF, 한 장 10MB, 최대 5장</small></span>
+          <label class="attach__drop" for="q-files">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5M4 15v5h16v-5"/></svg>
+            <span><strong>이미지 고르기</strong> 또는 여기로 끌어 놓기</span>
+          </label>
+          <input class="attach__input" id="q-files" type="file" accept="image/*" multiple aria-describedby="attach-title attach-note">
+          <ul class="attach__list" id="attach-list" aria-label="첨부한 이미지"></ul>
+          <p class="attach__note" id="attach-note" aria-live="polite"></p>
+        </div>
+        <div class="form__foot">
+          <button class="btn" type="submit">견적 요청 보내기</button>
+          <p class="form__help" id="q-help" aria-live="polite"></p>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <!-- Process: steps beside the factory -->
+  <section class="process" id="process">
+    <div class="container">
+      <h2 class="opens">문의 뒤에는 이렇게 진행됩니다</h2>
+      <div class="process__grid">
+        <ol class="steps">
+          <li><h3>규격과 수량 알려 주기</h3><p>규격, 골 종류, 수량, 인쇄 여부를 전화나 위 양식으로 보내 주세요.</p></li>
+          <li><h3>견적과 샘플 확인</h3><p>단가와 납기를 안내하고, 필요하면 샘플 상자로 먼저 맞춰 봅니다.</p></li>
+          <li><h3>인쇄와 제작</h3><p>확정된 도안으로 원단에 인쇄하고 재단해 상자를 만듭니다.</p></li>
+          <li><h3>납품</h3><p>약속한 날짜에 지정한 곳으로 실어 보냅니다.</p></li>
+        </ol>
+        <figure class="slot" data-slot="factory" data-alt="씨에스팩 공장 인쇄기 앞의 작업 모습">
+          <img src="images/factory-conveyor.jpg" width="1280" height="1707" alt="공장 컨베이어 위에 쌓인 골판지 원단" loading="lazy" style="object-position: 30% 60%">
+          <span>공장 내부 사진 자리<br>인쇄기나 작업 장면, 세로 4 : 5</span>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- Location -->
+  <section class="where" id="where">
+    <div class="container where__grid">
+      <div class="map">
+        <iframe title="씨에스팩 위치 지도" src="https://maps.google.com/maps?q=%EA%B2%BD%EA%B8%B0%EB%8F%84%20%EC%95%88%EC%84%B1%EC%8B%9C%20%EC%9B%90%EA%B3%A1%EB%A9%B4%20%EC%9B%90%EC%95%94%EB%A1%9C%20142-15&z=15&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+      </div>
+      <div>
+        <h2 class="opens">오시는 길</h2>
+        <dl class="addr">
+          <div><dt>주소</dt><dd>경기도 안성시 원곡면 원암로 142-15</dd></div>
+          <div><dt>우편번호</dt><dd>17554</dd></div>
+          <div><dt>방문</dt><dd>방문 전에 전화로 시간을 맞춰 주세요.</dd></div>
+        </dl>
+        <p class="map-links">
+          <a href="https://map.naver.com/p/search/%EA%B2%BD%EA%B8%B0%EB%8F%84%20%EC%95%88%EC%84%B1%EC%8B%9C%20%EC%9B%90%EA%B3%A1%EB%A9%B4%20%EC%9B%90%EC%95%94%EB%A1%9C%20142-15">네이버 지도에서 보기</a>
+          <a href="https://map.kakao.com/?q=%EA%B2%BD%EA%B8%B0%EB%8F%84%20%EC%95%88%EC%84%B1%EC%8B%9C%20%EC%9B%90%EA%B3%A1%EB%A9%B4%20%EC%9B%90%EC%95%94%EB%A1%9C%20142-15">카카오맵에서 보기</a>
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact close -->
+  <section class="contact" id="contact">
+    <span class="flute-bg" aria-hidden="true"></span>
+    <span class="contact__glow" aria-hidden="true"></span>
+    <div class="container contact__grid">
+      <div>
+        <h2 class="opens">전화 한 통이면 시작됩니다</h2>
+        <dl class="contact__rows">
+          <div><dt>전화</dt><dd><span class="fill" data-fill="phone">대표 전화번호</span></dd></div>
+          <div><dt>이메일</dt><dd><span class="fill" data-fill="email">견적 받을 이메일</span></dd></div>
+        </dl>
+      </div>
+      <figure class="slot" data-slot="shipping" data-alt="출고를 기다리며 팔레트에 쌓인 상자">
+        <img src="images/shipping-pallets.jpg" width="1280" height="852" alt="공장 안 팔레트에 쌓여 출고를 기다리는 골판지 상자와 원단" loading="lazy">
+        <span>출고 장면 사진 자리</span>
+      </figure>
+    </div>
+  </section>
+
+</main>
+
+<footer class="foot">
+  <div class="container">
+    <div class="foot__top">
+      <span class="brand brand--large"><img class="brand__logo" src="logo.png" width="318" height="141" alt="CSPACK Box Manufacturer"><span class="brand__ko">주식회사 씨에스팩</span></span>
+      <p class="foot__sign">좋은 상자로 물건을 지키겠습니다. 씨에스팩 드림.</p>
+    </div>
+    <dl class="foot__legal">
+      <div><dt>상호</dt><dd>주식회사 씨에스팩 (CSPACK)</dd></div>
+      <div><dt>대표자</dt><dd>최지훈</dd></div>
+      <div><dt>사업자등록번호</dt><dd>153-88-00073</dd></div>
+      <div><dt>주소</dt><dd>(17554) 경기도 안성시 원곡면 원암로 142-15</dd></div>
+    </dl>
+    <p class="foot__credit">사진(시안용 대체 이미지, Wikimedia Commons): <a href="https://commons.wikimedia.org/wiki/File:Corrboxes16.jpg">Excel23</a> (CC BY-SA 4.0), <a href="https://commons.wikimedia.org/wiki/File:Eggbox1.jpg">Dr. Peter Schneider</a> (CC BY-SA 4.0), <a href="https://commons.wikimedia.org/wiki/File:Cardboard_All_Flutes.jpg">Chris 73</a> (CC BY-SA 3.0), <a href="https://commons.wikimedia.org/wiki/File:Corrugated_cardboard_on_conveyor.jpg">Streetsoda</a> (CC0), <a href="https://commons.wikimedia.org/wiki/File:American_boxes_palletised.jpg">SimónK</a> (CC BY-SA 4.0)</p>
+  </div>
+</footer>
+
+<a class="to-top" href="#top" aria-label="맨 위로"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 19V5M5 12l7-7 7 7"/></svg></a>
+
+<script src="handoff.js"></script>
+<script>
+(() => {
+  // Spec sheet: flat board size for an A-type (RSC) box, approximate
+  const sheet = document.getElementById('sheet');
+  const out = sheet.querySelector('[data-out="blank"]');
+  const fmt = (n) => Math.round(n).toLocaleString('ko-KR');
+  const calc = () => {
+    const l = +sheet.l.value || 0, w = +sheet.w.value || 0, h = +sheet.h.value || 0;
+    const t = +(sheet.querySelector('input[name="flute"]:checked') || {}).value || 3;
+    const len = 2 * (l + w) + 35 + 4 * t;   // 네 면 + 접착 날개 + 골 두께 여유
+    const wid = h + w + 2 * t;              // 높이 + 위아래 날개(세로의 절반씩) + 여유
+    if (!(l && w && h)) { out.textContent = '치수를 넣어 주세요'; prev = null; return; }
+    const from = prev || [len, wid]; prev = [len, wid];
+    if (still || (from[0] === len && from[1] === wid)) { out.textContent = `${fmt(len)} × ${fmt(wid)}`; return; }
+    const t0 = performance.now(), id = ++tween;
+    const step = (now) => {
+      if (id !== tween) return;
+      const k = Math.min(1, (now - t0) / 450), e = 1 - Math.pow(1 - k, 3);
+      out.textContent = `${fmt(from[0] + (len - from[0]) * e)} × ${fmt(from[1] + (wid - from[1]) * e)}`;
+      if (k < 1) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+    const cell = out.closest('td'); cell.classList.remove('flash'); void cell.offsetWidth; cell.classList.add('flash');
+  };
+  let prev = null, tween = 0;
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  sheet.addEventListener('input', calc);
+  const maker = sheet.querySelector('[data-maker]');
+  const fluteKey = { 'f-e': 'E', 'f-b': 'B', 'f-a': 'A', 'f-ab': 'AB' };
+  const syncMaker = () => { const f = sheet.querySelector('input[name="flute"]:checked'); maker.href = `builder.html?l=${+sheet.l.value || 300}&w=${+sheet.w.value || 200}&h=${+sheet.h.value || 150}&flute=${fluteKey[f ? f.id : 'f-b']}`; };
+  sheet.addEventListener('input', syncMaker); syncMaker();
+
+  // Arriving from the box maker: fill in the quote form
+  const qp = new URLSearchParams(location.search);
+  if (qp.get('size')) document.getElementById('q-size').value = qp.get('size');
+  if (qp.get('msg')) document.getElementById('q-msg').value = qp.get('msg');
+
+  // Quote attachments: picked, dropped, or handed over by the box maker
+  const MAX_FILES = 5, MAX_MB = 10;
+  const files = [];
+  const drop = document.querySelector('.attach__drop'), fileIn = document.getElementById('q-files');
+  const list = document.getElementById('attach-list'), note = document.getElementById('attach-note');
+  const kb = (n) => n > 1048576 ? `${(n / 1048576).toFixed(1)}MB` : `${Math.max(1, Math.round(n / 1024))}KB`;
+  const renderFiles = () => {
+    list.replaceChildren(...files.map((f, i) => {
+      const li = document.createElement('li'); li.className = 'attach__item' + (f.fromMaker ? ' is-maker' : '');
+      const im = new Image(); im.alt = ''; im.src = f.url;
+      const meta = document.createElement('span'); meta.className = 'attach__meta';
+      const nm = document.createElement('strong'); nm.textContent = f.file.name;
+      const sz = document.createElement('small'); sz.textContent = (f.fromMaker ? '박스 만들어 보기 제원서 · ' : '') + kb(f.file.size);
+      meta.append(nm, sz);
+      const rm = document.createElement('button'); rm.type = 'button'; rm.className = 'attach__rm'; rm.setAttribute('aria-label', `${f.file.name} 빼기`); rm.textContent = '×';
+      rm.addEventListener('click', () => { URL.revokeObjectURL(f.url); files.splice(i, 1); renderFiles(); note.textContent = `${f.file.name}을(를) 뺐습니다.`; fileIn.focus(); });
+      li.append(im, meta, rm); return li;
+    }));
+    drop.classList.toggle('is-full', files.length >= MAX_FILES);
+  };
+  const addFiles = (incoming, fromMaker = false) => {
+    const skipped = [];
+    [...incoming].forEach((file) => {
+      if (!file.type.startsWith('image/')) return skipped.push(`${file.name}(이미지 아님)`);
+      if (file.size > MAX_MB * 1048576) return skipped.push(`${file.name}(${MAX_MB}MB 초과)`);
+      if (files.length >= MAX_FILES) return skipped.push(`${file.name}(최대 ${MAX_FILES}장)`);
+      if (files.some((f) => f.file.name === file.name && f.file.size === file.size)) return;
+      files.push({ file, url: URL.createObjectURL(file), fromMaker });
+    });
+    renderFiles();
+    note.textContent = skipped.length ? `넣지 못한 파일: ${skipped.join(', ')}` : (fromMaker ? '박스 만들어 보기에서 만든 제원서 이미지를 첨부했습니다.' : `이미지 ${files.length}장이 첨부되어 있습니다.`);
+  };
+  fileIn.addEventListener('change', () => { addFiles(fileIn.files); fileIn.value = ''; });
+  ['dragenter', 'dragover'].forEach((t) => drop.addEventListener(t, (e) => { e.preventDefault(); drop.classList.add('is-over'); }));
+  ['dragleave', 'drop'].forEach((t) => drop.addEventListener(t, (e) => { e.preventDefault(); drop.classList.remove('is-over'); }));
+  drop.addEventListener('drop', (e) => addFiles(e.dataTransfer.files));
+  if (qp.get('img') && window.CSPACK_HANDOFF) CSPACK_HANDOFF.take().then((f) => { if (f) addFiles([f], true); });
+  window.CSPACK_QUOTE_FILES = files;
+  sheet.addEventListener('submit', (e) => e.preventDefault());
+  calc();
+
+  // Carry the sheet's size into the quote form
+  sheet.querySelector('[data-carry]').addEventListener('click', () => {
+    const f = sheet.querySelector('input[name="flute"]:checked');
+    const label = f ? sheet.querySelector(`label[for="${f.id}"]`).textContent : '';
+    document.getElementById('q-size').value = `${sheet.l.value} × ${sheet.w.value} × ${sheet.h.value} mm, ${label}`;
+  });
+
+  // Quote form: posts nowhere until an endpoint is set
+  document.querySelectorAll('form[data-endpoint]').forEach((form) => {
+    const tel = form.querySelector('#q-tel'), help = form.querySelector('[aria-live]');
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const ok = tel.value.replace(/\D/g, '').length >= 9;
+      tel.toggleAttribute('aria-invalid', !ok);
+      if (!ok) { tel.setAttribute('aria-describedby', help.id); help.textContent = '연락처를 확인해 주세요. 예: 031-000-0000'; tel.focus(); return; }
+      if (!form.dataset.endpoint) { help.textContent = '아직 연결되지 않은 시안 양식이라 전송되지 않았습니다.'; return; }
+      const body = new FormData(form); body.delete('attachments');
+      (window.CSPACK_QUOTE_FILES || []).forEach((f) => body.append('attachments', f.file, f.file.name));
+      fetch(form.dataset.endpoint, { method: 'POST', body })
+        .then((r) => { help.textContent = r.ok ? '접수되었습니다. 확인 후 연락드리겠습니다.' : '전송에 실패했습니다. 잠시 후 다시 시도해 주세요.'; })
+        .catch(() => { help.textContent = '전송에 실패했습니다. 잠시 후 다시 시도해 주세요.'; });
+    });
+  });
+})();
+</script>
+<script>
+// Motion: fixed nav, progress, reveals, parallax, scroll-linked words, steps line, scroll spy
+(() => {
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
+  const root = document.documentElement;
+  const nav = document.getElementById('nav');
+  const toTop = document.querySelector('.to-top');
+
+  // Mobile menu
+  const menuBtn = nav.querySelector('.menu-btn'), menu = document.getElementById('menu');
+  const setMenu = (open) => { nav.classList.toggle('is-open', open); menuBtn.setAttribute('aria-expanded', open); menuBtn.setAttribute('aria-label', open ? '메뉴 닫기' : '메뉴 열기'); };
+  menuBtn.addEventListener('click', () => setMenu(!nav.classList.contains('is-open')));
+  menu.addEventListener('click', (e) => { if (e.target.closest('a')) setMenu(false); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && nav.classList.contains('is-open')) { setMenu(false); menuBtn.focus(); } });
+
+  // Reveal on scroll: tag groups, stagger siblings
+  const groups = [
+    ['.products__head > *', 'up'], ['.rows > li', 'up'], ['.flutes .slot', 'wipe'], ['.flutes__grid > div > *', 'up'],
+    ['.flute-table tbody tr', 'up'], ['.quote__grid > div > *', 'up'], ['.checklist li', 'left'], ['.form > *', 'up'],
+    ['.process h2', 'up'], ['.steps li', 'up'], ['.process .slot', 'wipe'], ['.map', 'scale'], ['.where__grid > div:not(.map) > *', 'up'],
+    ['.addr > div', 'up'], ['.contact h2', 'up'], ['.contact__rows > div', 'up'], ['.contact .slot', 'wipe'],
+    ['.rows .slot', 'wipe'], ['.foot__top > *', 'up'], ['.foot__legal', 'up']
+  ];
+  const seen = new Set();
+  groups.forEach(([sel, kind]) => {
+    const els = [...document.querySelectorAll(sel)].filter((el) => !seen.has(el));
+    els.forEach((el, i) => { seen.add(el); el.dataset.reveal = kind; el.style.setProperty('--i', el.style.getPropertyValue('--i') || i % 6); });
+  });
+  document.querySelectorAll('.opens').forEach((el) => el.classList.add('draws'));
+  // Checked in the scroll loop, so photos hidden by clip-path and anything jumped past still show
+  let pending = [...new Set(document.querySelectorAll('[data-reveal], .draws, .flute-table'))];
+  const reveal = (vh) => {
+    if (!pending.length) return;
+    pending = pending.filter((el) => {
+      if (el.getBoundingClientRect().top < vh * 0.9) { el.classList.add('is-in'); return false; }
+      return true;
+    });
+  };
+
+  // Count up
+  document.querySelectorAll('[data-count]').forEach((el) => {
+    const end = +el.dataset.count, start = end - 25;
+    if (still) return;
+    el.textContent = start;
+    const t0 = performance.now() + 500;
+    const tick = (now) => { const k = Math.max(0, Math.min(1, (now - t0) / 1400)); el.textContent = Math.round(start + (end - start) * (1 - Math.pow(1 - k, 4))); if (k < 1) requestAnimationFrame(tick); };
+    requestAnimationFrame(tick);
+  });
+
+  // Statement: split into words, light them as you scroll
+  const words = [];
+  document.querySelectorAll('[data-words]').forEach((p) => {
+    const txt = p.textContent.trim(); p.setAttribute('aria-label', txt); p.textContent = '';
+    txt.split(/\s+/).forEach((w, i, a) => { const s = document.createElement('span'); s.className = 'w'; s.setAttribute('aria-hidden', 'true'); s.textContent = w; p.append(s); if (i < a.length - 1) p.append(' '); words.push(s); });
+  });
+
+  // Scroll spy
+  const links = [...nav.querySelectorAll('#menu a[href^="#"]')];
+  const spied = links.map((a) => document.querySelector(a.getAttribute('href')));
+
+  const hero = document.querySelector('.hero');
+  const floats = [...document.querySelectorAll('.float-box')];
+  const slots = [...document.querySelectorAll('.slot')];
+  const steps = document.querySelector('.steps');
+  const statement = document.querySelector('.statement');
+
+  let ticking = false;
+  const frame = () => {
+    ticking = false;
+    const y = scrollY, vh = innerHeight, max = root.scrollHeight - vh;
+    const p = max > 0 ? y / max : 0;
+    reveal(vh);
+    nav.classList.toggle('is-scrolled', y > 8);
+    nav.style.setProperty('--p', p.toFixed(4));
+    toTop.style.setProperty('--p', p.toFixed(4));
+    toTop.classList.toggle('is-shown', y > vh * 0.8);
+
+    let cur = -1;
+    spied.forEach((s, i) => { if (s && s.getBoundingClientRect().top < vh * 0.4) cur = i; });
+    links.forEach((a, i) => a.toggleAttribute('aria-current', i === cur));
+
+    if (statement && words.length) {
+      const r = statement.getBoundingClientRect();
+      const k = Math.max(0, Math.min(1, (vh * 0.85 - r.top) / (r.height * 0.9)));
+      const lit = Math.round(k * words.length);
+      words.forEach((w, i) => w.classList.toggle('on', still || i < lit));
+    }
+    if (steps) {
+      const r = steps.getBoundingClientRect();
+      steps.style.setProperty('--sp', Math.max(0, Math.min(1, (vh * 0.6 - r.top) / r.height)).toFixed(3));
+    }
+    if (still) return;
+    if (y < vh * 1.2) floats.forEach((f) => f.style.setProperty('--sy', `${(y * parseFloat(f.style.getPropertyValue('--k'))).toFixed(1)}px`));
+    slots.forEach((s) => {
+      const r = s.getBoundingClientRect();
+      if (r.bottom < 0 || r.top > vh) return;
+      const k = (r.top + r.height / 2 - vh / 2) / (vh / 2 + r.height / 2);
+      s.style.setProperty('--py', `${(k * r.height * -0.035).toFixed(1)}px`);
+    });
+  };
+  const onScroll = () => { if (!ticking) { ticking = true; requestAnimationFrame(frame); } };
+  addEventListener('scroll', onScroll, { passive: true });
+  addEventListener('resize', onScroll);
+  frame();
+
+  if (still || !fine) return;
+
+  // Hero: background follows the pointer
+  hero.addEventListener('pointermove', (e) => {
+    const r = hero.getBoundingClientRect();
+    hero.style.setProperty('--mx', ((e.clientX - r.left) / r.width * 2 - 1).toFixed(3));
+    hero.style.setProperty('--my', ((e.clientY - r.top) / r.height * 2 - 1).toFixed(3));
+  });
+
+  // Spec sheet: a light that follows the pointer
+  const sheet = document.getElementById('sheet');
+  sheet.addEventListener('pointermove', (e) => {
+    const r = sheet.getBoundingClientRect();
+    sheet.style.setProperty('--gx', `${e.clientX - r.left}px`);
+    sheet.style.setProperty('--gy', `${e.clientY - r.top}px`);
+  });
+
+  // Magnetic buttons
+  document.querySelectorAll('[data-magnetic]').forEach((b) => {
+    b.addEventListener('pointermove', (e) => {
+      const r = b.getBoundingClientRect();
+      b.style.setProperty('--bx', `${((e.clientX - r.left) / r.width - 0.5) * 10}px`);
+      b.style.setProperty('--by', `${((e.clientY - r.top) / r.height - 0.5) * 8}px`);
+    });
+    b.addEventListener('pointerleave', () => { b.style.setProperty('--bx', '0px'); b.style.setProperty('--by', '0px'); });
+  });
+})();
+</script>
+<script>window.hallmarkSlots = (m) => { for (const [k, v] of Object.entries(m)) { const s = document.querySelector(`[data-slot="${k}"]`); if (!s) continue; const im = new Image(); im.src = typeof v === 'string' ? v : v.src; im.alt = (typeof v === 'object' && v.alt) || s.dataset.alt || ''; s.querySelectorAll(':scope > img').forEach((o) => o.remove()); s.prepend(im); } };
+document.querySelectorAll('[data-slot] img').forEach((i) => { if (i.complete && !i.naturalWidth) i.remove(); else i.addEventListener('error', () => i.remove(), { once: true }); });</script>
+</body>
+</html>
