@@ -222,9 +222,10 @@
       <form class="form" data-endpoint="" novalidate>
         <div class="field"><label for="q-co">회사명</label><input id="q-co" name="company" autocomplete="organization"></div>
         <div class="field"><label for="q-name">담당자</label><input id="q-name" name="name" autocomplete="name"></div>
-        <div class="field"><label for="q-tel">연락처</label><input id="q-tel" name="tel" type="tel" autocomplete="tel" required></div>
+        <div class="field"><label for="q-tel">연락처 <span class="field__req">필수</span></label><input id="q-tel" name="tel" type="tel" inputmode="tel" autocomplete="tel" placeholder="예: 010-1234-5678" maxlength="13" required aria-describedby="q-tel-err"><p class="field__err" id="q-tel-err" hidden></p></div>
+        <div class="field"><label for="q-mail">이메일</label><input id="q-mail" name="email" type="email" inputmode="email" autocomplete="email" placeholder="예: order@company.co.kr" aria-describedby="q-mail-err"><p class="field__err" id="q-mail-err" hidden></p></div>
         <div class="field"><label for="q-qty">수량</label><input id="q-qty" name="qty" inputmode="numeric" placeholder="예: 1,000개"></div>
-        <div class="field wide"><label for="q-size">상자 규격</label><input id="q-size" name="size" placeholder="가로 × 세로 × 높이 mm, 골 종류"></div>
+        <div class="field"><label for="q-size">상자 규격</label><input id="q-size" name="size" placeholder="가로 × 세로 × 높이 mm, 골 종류"></div>
         <fieldset class="seg field wide">
           <legend>인쇄</legend>
           <div class="seg__row">
@@ -418,14 +419,40 @@
     document.getElementById('q-size').value = `${sheet.l.value} × ${sheet.w.value} × ${sheet.h.value} mm, ${label}`;
   });
 
-  // Quote form: posts nowhere until an endpoint is set
+  // Quote form: checks the phone and email, then posts nowhere until an endpoint is set
+  // Phone: 3 digits - 3 or 4 digits - 4 digits (010-1234-5678, 031-123-4567); Seoul 02 also takes 2 digits first
+  const TEL = /^(02|0\d{2})-\d{3,4}-\d{4}$/;
+  const MAIL = /^[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(\.[A-Za-z0-9-]+)*\.[A-Za-z]{2,}$/;
+  const fmtTel = (v) => {
+    const d = v.replace(/\D/g, '').slice(0, 11), a = d.startsWith('02') ? 2 : 3;
+    if (d.length <= a) return d;
+    const rest = d.slice(a), mid = rest.length > 7 ? 4 : (rest.length > 4 ? rest.length - 4 : rest.length);
+    return [d.slice(0, a), rest.slice(0, mid), rest.slice(mid)].filter(Boolean).join('-');
+  };
   document.querySelectorAll('form[data-endpoint]').forEach((form) => {
-    const tel = form.querySelector('#q-tel'), help = form.querySelector('[aria-live]');
+    const tel = form.querySelector('#q-tel'), mail = form.querySelector('#q-mail'), help = form.querySelector('#q-help');
+    const check = {
+      tel: () => !tel.value.trim() ? '연락처를 넣어 주세요.' : TEL.test(tel.value.trim()) ? '' : '연락처 형식을 확인해 주세요. 예: 010-1234-5678',
+      mail: () => !mail.value.trim() || MAIL.test(mail.value.trim()) ? '' : '이메일 형식을 확인해 주세요. 예: order@company.co.kr',
+    };
+    const show = (input, msg) => {
+      const err = document.getElementById(input.id + '-err');
+      err.textContent = msg; err.hidden = !msg; input.toggleAttribute('aria-invalid', !!msg);
+      return !msg;
+    };
+    tel.addEventListener('input', () => {
+      const end = tel.selectionStart === tel.value.length; tel.value = fmtTel(tel.value);
+      if (end) tel.setSelectionRange(tel.value.length, tel.value.length);
+      if (tel.hasAttribute('aria-invalid')) show(tel, check.tel());
+    });
+    mail.addEventListener('input', () => { if (mail.hasAttribute('aria-invalid')) show(mail, check.mail()); });
+    tel.addEventListener('blur', () => { if (tel.value) show(tel, check.tel()); });
+    mail.addEventListener('blur', () => show(mail, check.mail()));
     form.addEventListener('submit', (e) => {
       e.preventDefault();
-      const ok = tel.value.replace(/\D/g, '').length >= 9;
-      tel.toggleAttribute('aria-invalid', !ok);
-      if (!ok) { tel.setAttribute('aria-describedby', help.id); help.textContent = '연락처를 확인해 주세요. 예: 031-000-0000'; tel.focus(); return; }
+      const okTel = show(tel, check.tel()), okMail = show(mail, check.mail());
+      if (!okTel || !okMail) { help.textContent = '표시된 칸을 확인해 주세요.'; (okTel ? mail : tel).focus(); return; }
+      help.textContent = '';
       if (!form.dataset.endpoint) { help.textContent = '아직 연결되지 않은 시안 양식이라 전송되지 않았습니다.'; return; }
       const body = new FormData(form); body.delete('attachments');
       (window.CSPACK_QUOTE_FILES || []).forEach((f) => body.append('attachments', f.file, f.file.name));

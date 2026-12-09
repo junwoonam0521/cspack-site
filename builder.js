@@ -126,14 +126,21 @@
   const TEX = {}, FLAT = {};
   function drawTape(g, face, fw, fh) {
     const tp = TAPES[state.tape]; if (!tp.c) return;
-    const tw = Math.min(48, Math.min(fw, fh) * 0.4);
+    // one width for the whole box, so the tape is the same on the top and down the sides
+    const tw = Math.min(48, Math.min(state.l, state.w, state.h) * 0.4);
     const rects = [];
-    if (face === 'top' || face === 'bottom') rects.push([0, fh / 2 - tw / 2, fw, tw]);
-    else if (face === 'left' || face === 'right') { const d = Math.min(60, fh * 0.3); rects.push([fw / 2 - tw / 2, 0, tw, d], [fw / 2 - tw / 2, fh - d, tw, d]); }
-    rects.forEach(([x, y, w, h]) => {
+    if (face === 'top' || face === 'bottom') rects.push([0, fh / 2 - tw / 2, fw, tw, true]);
+    else if (face === 'left' || face === 'right') { const d = Math.min(60, fh * 0.3); rects.push([fw / 2 - tw / 2, 0, tw, d, false], [fw / 2 - tw / 2, fh - d, tw, d, false]); }
+    rects.forEach(([x, y, w, h, along]) => {
       g.fillStyle = tp.c; g.fillRect(x, y, w, h);
-      g.fillStyle = 'rgba(255,255,255,0.18)'; (w > h) ? g.fillRect(x, y + h * 0.18, w, h * 0.12) : g.fillRect(x + w * 0.18, y, w * 0.12, h);
-      g.strokeStyle = 'rgba(60,40,20,0.18)'; g.lineWidth = 0.5; g.strokeRect(x, y, w, h);
+      // gloss across the tape, the same from either edge, so it lines up over the fold
+      const gl = along ? g.createLinearGradient(0, y, 0, y + h) : g.createLinearGradient(x, 0, x + w, 0);
+      gl.addColorStop(0, 'rgba(60,40,20,0.10)'); gl.addColorStop(0.5, 'rgba(255,255,255,0.10)'); gl.addColorStop(1, 'rgba(60,40,20,0.10)');
+      g.fillStyle = gl; g.fillRect(x, y, w, h);
+      // edges only along the tape, none where it turns over the fold
+      g.fillStyle = 'rgba(60,40,20,0.22)';
+      if (along) { g.fillRect(x, y, w, 0.5); g.fillRect(x, y + h - 0.5, w, 0.5); }
+      else { g.fillRect(x, y, 0.5, h); g.fillRect(x + w - 0.5, y, 0.5, h); }
     });
   }
   function paintFace(c, face, fw, fh, withTape) {
