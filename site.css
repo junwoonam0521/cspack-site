@@ -369,6 +369,9 @@ html:not(.js) .statement .w { opacity: 1; }
   .is-open .nav ul { visibility: visible; opacity: 1; transform: none; transition-delay: 0s; }
   .hero { min-height: 0; padding-block: calc(var(--nav-h) + var(--space-xl)) var(--space-2xl); }
   .float-box--soft { display: none; }
+  /* stacked hero: the text runs full width, so only the corner shape stays */
+  .float-box--mid { display: none; }
+  .float-box--corner { left: auto; right: var(--space-sm); top: calc(var(--nav-h) + var(--space-xs)); }
   .quote .form { padding: var(--space-lg); }
   .where::before { inset: 0 0 50% 0; }
   .hero__grid, .process__grid, .quote__grid, .where__grid, .products__head, .flutes__grid, .contact__grid { grid-template-columns: minmax(0, 1fr); gap: var(--space-xl); }
