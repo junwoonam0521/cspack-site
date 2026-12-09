@@ -456,3 +456,6 @@ html:not(.js) .statement .w { opacity: 1; }
 .btn-maker__icon { width: 26px; padding: 2px; background: var(--color-paper); }
 .btn-maker__tag { display: inline-grid; place-items: center; min-width: 26px; height: 20px; padding: 0 5px; background: var(--color-paper); color: var(--color-blue-deep); font: 700 11px/1 var(--font-label); letter-spacing: 0.04em; }
 @media (prefers-reduced-motion: reduce) { .btn-maker, .btn-maker::before, .btn-maker__shine { animation: none; } }
+
+/* Calculator: a plain-language note under the box type */
+.sheet__sub { display: block; margin-top: var(--space-3xs); font-family: var(--font-label); font-size: var(--text-xs); font-weight: 400; line-height: 1.4; color: var(--color-muted); letter-spacing: 0; font-variation-settings: normal; }
