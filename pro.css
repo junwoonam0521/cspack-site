@@ -1,0 +1,146 @@
+/* CSPACK corporate restyle. Loads after site.css (and builder.css) and only changes the look. */
+
+/* ---------- Type and tokens ---------- */
+:root {
+  --font-display: "Pretendard Variable", Pretendard, "Malgun Gothic", ui-sans-serif, sans-serif;
+  --font-body: "Pretendard Variable", Pretendard, "Malgun Gothic", ui-sans-serif, sans-serif;
+  --font-label: "Pretendard Variable", Pretendard, "Malgun Gothic", ui-sans-serif, sans-serif;
+  --display-weight: 700;
+  --tracking-display: -0.03em;
+  --color-paper: #ffffff;
+  --color-paper-2: #f4f6f8;
+  --color-ink: #0f1f2e;
+  --color-ink-2: #3c4a57;
+  --color-muted: #6b7682;
+  --color-rule: #e3e7eb;
+  --color-rule-2: #c9d0d6;
+  --radius: 6px;
+  --text-section: clamp(1.75rem, 1.4vw + 1.1rem, 2.5rem);
+  --text-display: clamp(2.4rem, 3.6vw + 1rem, 4.25rem);
+  --shadow-card: 0 1px 2px rgb(15 31 46 / 0.06), 0 8px 24px -12px rgb(15 31 46 / 0.18);
+  --shadow-lift: var(--shadow-card);
+}
+body { font-family: var(--font-body); letter-spacing: -0.01em; word-break: keep-all; }
+h1, h2, h3 { font-family: var(--font-display); font-weight: 700; letter-spacing: var(--tracking-display); font-variation-settings: normal; }
+h2 { font-size: var(--text-section); line-height: 1.25; }
+.lead, .note, p { font-family: var(--font-body); }
+[style*="wdth"], .facts dd, .steps li::before, .band span { font-variation-settings: normal; }
+
+/* Section label above each heading */
+.eyebrow { display: block; margin: 0 0 var(--space-sm); font: 600 0.8125rem/1 var(--font-label); letter-spacing: 0.14em; text-transform: uppercase; color: var(--color-blue); }
+.opens { border-top: 0; padding-top: 0; }
+.js .opens.draws, .js .contact .opens.draws, .contact .opens { background: none; border-top: 0; }
+
+/* ---------- Remove the playful layers ---------- */
+.blob, .hero__waves, .float-box, .flute-bg, .contact__glow, .bands, .where::before, .sheet::before, .btn::after, .btn-maker::before, .btn-maker__shine { display: none !important; }
+.rows > li::before { display: none; }
+.rows > li:hover h3 { translate: none; }
+.slot::after { opacity: 0.12; }
+.slot > img, .slot.is-in > img, html:not(.js) .slot > img, .slot:hover > img { scale: 1; filter: none; }
+
+/* ---------- Controls ---------- */
+.btn { border-radius: 4px; min-height: 48px; font-weight: 600; letter-spacing: -0.01em; box-shadow: none !important; translate: none !important; }
+.btn--quiet { background: #fff; }
+.field input, .field select, .field textarea, .seg label, .attach__drop, .attach__item { border-radius: 4px; }
+
+
+/* ---------- Navigation ---------- */
+.nav-wrap, .nav-wrap.is-scrolled { background: rgb(255 255 255 / 0.96); -webkit-backdrop-filter: none; backdrop-filter: none; border-bottom: 1px solid var(--color-rule); box-shadow: none; }
+.progress { background: var(--color-blue); height: 2px; }
+.nav ul { gap: var(--space-xl); font-size: 0.9375rem; font-weight: 500; }
+.nav ul a { color: var(--color-ink); }
+.btn-maker { border-radius: 4px; color: #fff; animation: none; overflow: visible; box-shadow: none; min-height: 44px; font-weight: 600; translate: none; }
+.btn-maker::after { inset: 0; border-radius: 4px; background: var(--color-blue-deep); }
+.btn-maker:hover::after, .btn-maker[aria-current]::after { background: var(--color-blue); }
+.btn-maker:hover { box-shadow: none; }
+.btn-maker__icon { border-radius: 3px; }
+.btn-maker__tag { border-radius: 3px; background: var(--color-sky); color: #fff; }
+.nav__end > .btn { min-height: 44px; }
+
+/* ---------- Hero: photo with a navy veil ---------- */
+.hero { background: var(--color-blue-deep); color: #fff; min-height: min(100svh, 860px); }
+.hero__bg { position: absolute; inset: 0; z-index: -1; background:
+  linear-gradient(90deg, rgb(6 32 54 / 0.94) 0%, rgb(6 32 54 / 0.86) 42%, rgb(6 32 54 / 0.55) 100%),
+  url("images/shipping-pallets.jpg") center 55% / cover no-repeat; }
+.hero h1 { color: #fff; font-size: var(--text-display); line-height: 1.12; }
+.hero h1 em { color: var(--color-sky); }
+.hero .lead { color: rgb(255 255 255 / 0.82); max-width: 34ch; }
+.hero .eyebrow { color: var(--color-sky); }
+.hero__actions .btn { background: #fff; color: var(--color-blue-deep); border-color: #fff; }
+.hero__actions .btn:hover { background: var(--color-sky-soft); border-color: var(--color-sky-soft); }
+.hero__actions .btn--quiet { background: transparent; color: #fff; border-color: rgb(255 255 255 / 0.55); }
+.hero__actions .btn--quiet:hover { background: rgb(255 255 255 / 0.1); border-color: #fff; }
+.facts { border-top-color: rgb(255 255 255 / 0.3); }
+.facts > div { border-left-color: rgb(255 255 255 / 0.18); }
+.facts dd { color: #fff; font-weight: 700; font-size: 1.375rem; letter-spacing: -0.02em; }
+.facts dt { color: rgb(255 255 255 / 0.62); }
+
+/* Calculator card */
+.sheet { background: #fff; color: var(--color-ink); border: 0; border-top: 0; border-radius: var(--radius); box-shadow: 0 30px 60px -30px rgb(0 0 0 / 0.55); -webkit-backdrop-filter: none; backdrop-filter: none; overflow: hidden; }
+.sheet__head h2 { font-size: 1.25rem; }
+.sheet .result .big td, .sheet .result td { font-family: var(--font-display); letter-spacing: -0.02em; }
+
+/* ---------- Sections ---------- */
+.products, .process { background: #fff; }
+.flutes, .quote, .where { background: var(--color-paper-2); }
+.quote { background-image: none; border-top: 0; }
+.quote .form { border-top: 0; border-radius: var(--radius); box-shadow: var(--shadow-card); border: 1px solid var(--color-rule); }
+.rows > li { border-top-color: var(--color-rule); }
+.rows .kind { font-weight: 600; letter-spacing: 0.04em; }
+.rows h3 { font-size: clamp(1.375rem, 0.9vw + 1rem, 1.875rem); }
+.rows > li.lead-row h3 { font-size: clamp(1.75rem, 1.6vw + 1rem, 2.5rem); }
+.slot, .map, .map iframe { border-radius: var(--radius); overflow: hidden; }
+.map { box-shadow: var(--shadow-card) !important; }
+
+/* Statement: calm navy band, no word-by-word fade */
+.statement { background: var(--color-blue-deep); padding-block: var(--space-3xl); }
+.statement p { font: 600 clamp(1.5rem, 1.8vw + 1rem, 2.5rem)/1.45 var(--font-display); letter-spacing: -0.02em; }
+.statement .w { opacity: 1 !important; }
+
+/* Flute table */
+.flute-table { border-top: 2px solid var(--color-ink); }
+.flute-table tbody tr:hover { background: #fff; }
+.flute-table .thick { background: var(--color-blue); border-radius: 2px; }
+
+/* Process: plain numbered steps */
+.steps::before, .steps::after { display: none; }
+.steps li::before { border-radius: 50%; width: 2.5rem; height: 2.5rem; font-size: 1rem; font-weight: 700; background: var(--color-blue-deep) !important; border: 0 !important; color: #fff !important; transform: none !important; }
+
+/* Contact close and footer */
+.contact { background: var(--color-blue-deep); }
+.foot { border-top: 0; background: #0b1a28; color: rgb(255 255 255 / 0.75); }
+.foot .brand__logo { filter: brightness(0) invert(1); opacity: 0.92; }
+.foot .brand__ko, .foot__sign, .foot dd { color: rgb(255 255 255 / 0.85); }
+.foot dt, .foot__credit, .foot__credit a { color: rgb(255 255 255 / 0.5); }
+.foot__legal > div { border-color: rgb(255 255 255 / 0.12); }
+
+/* ---------- Box maker page ---------- */
+.maker-head { background: var(--color-blue-deep); color: #fff; }
+.maker-head h1, .maker-head h1 em { color: #fff; }
+.maker-head h1 em { color: var(--color-sky); }
+.maker-head p { color: rgb(255 255 255 / 0.8); }
+.maker-head .note, .maker-head small { color: rgb(255 255 255 / 0.6); }
+.viewer, .maker__view { border-radius: var(--radius); }
+.step__no { border-radius: 4px; }
+.step legend { font-size: 1.25rem; }
+.card, .swatch label, .presets button, .tabs button, .chips button { border-radius: 4px; }
+
+@media (max-width: 60rem) {
+  .hero { min-height: 0; }
+  .hero__bg { background:
+    linear-gradient(180deg, rgb(6 32 54 / 0.92) 0%, rgb(6 32 54 / 0.88) 100%),
+    url("images/shipping-pallets.jpg") center / cover no-repeat; }
+  .nav ul { gap: 0; }
+}
+
+/* Hidden file input must stay 1px (the general field rule stretched it and widened the page) */
+.field .attach__input { width: 1px; height: 1px; min-height: 0; padding: 0; border: 0; left: 0; top: 0; }
+.products__head { align-items: end; }
+.slot { position: relative; }
+.slot > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.contact .eyebrow, .statement .eyebrow { color: var(--color-sky); }
+.maker-head .lead { color: rgb(255 255 255 / 0.82); }
+.maker-head .note { color: rgb(255 255 255 / 0.62); }
+/* Nav: quote is the quiet action, the box maker is the main one */
+.nav__end > .btn { background: #fff; color: var(--color-blue-deep); border-color: var(--color-rule-2); }
+.nav__end > .btn:hover { background: var(--color-paper-2); border-color: var(--color-blue-deep); }

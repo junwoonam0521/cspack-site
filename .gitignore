@@ -4,3 +4,5 @@ cspack-draft-*.zip
 # Tool folders
 .hallmark/
 .playwright-mcp/
+# Design preview images
+design-preview/
