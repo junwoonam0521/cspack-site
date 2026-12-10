@@ -150,8 +150,8 @@ h2 { font-size: var(--text-section); line-height: 1.25; }
 .products, .flutes, .quote, .process, .where { position: relative; isolation: isolate; overflow: clip; }
 
 /* Big outlined word behind each section */
-[data-word]::after { content: attr(data-word); position: absolute; z-index: -1; right: -0.04em; top: 0.12em; font: 800 clamp(5rem, 15vw, 15rem)/1 var(--font-display); letter-spacing: -0.04em; color: transparent; -webkit-text-stroke: 1.5px rgb(26 108 153 / 0.2); white-space: nowrap; pointer-events: none; user-select: none; }
-.quote[data-word]::after, .where[data-word]::after { right: auto; left: -0.04em; }
+[data-word]::after { content: attr(data-word); position: absolute; z-index: -1; right: 0; top: calc(0.1em + 22px); font: 800 min(12.5vw, 15rem)/1 var(--font-display); letter-spacing: -0.04em; color: transparent; -webkit-text-stroke: 1.5px rgb(26 108 153 / 0.2); white-space: nowrap; pointer-events: none; user-select: none; }
+.quote[data-word]::after, .where[data-word]::after { right: auto; left: 0; }
 
 /* Products: tinted field, items as white cards */
 .products { background:
@@ -208,7 +208,7 @@ h2 { font-size: var(--text-section); line-height: 1.25; }
   var(--color-blue-deep); }
 
 @media (max-width: 40rem) {
-  [data-word]::after { font-size: 5.5rem; top: 0.3em; -webkit-text-stroke-width: 1px; }
+  [data-word]::after { top: 18px; -webkit-text-stroke-width: 1px; }
   .rows > li, .rows > li:last-child { padding: var(--space-lg); }
 }
 @media (prefers-reduced-motion: reduce) { .rows > li:hover { translate: none; } }
@@ -254,8 +254,9 @@ h2 { font-size: var(--text-section); line-height: 1.25; }
 
 /* Outlined words: a bit clearer, and a slow sideways sway */
 [data-word]::after { animation: word-sway 14s var(--ease-in-out) infinite alternate; }
-@keyframes word-sway { from { transform: translateX(0); } to { transform: translateX(-4%); } }
-.quote[data-word]::after, .where[data-word]::after { animation-direction: alternate-reverse; }
+@keyframes word-sway { from { transform: translateX(0); } to { transform: translateX(-3%); } }
+@keyframes word-sway-r { from { transform: translateX(0); } to { transform: translateX(3%); } }
+.quote[data-word]::after, .where[data-word]::after { animation-name: word-sway-r; }
 
 /* Floating logo boxes in the middle sections (not the hero, contact or footer) */
 .float-box.float-box--sec { display: block !important; z-index: -1; pointer-events: none; }
@@ -266,3 +267,6 @@ h2 { font-size: var(--text-section); line-height: 1.25; }
 }
 @media (prefers-reduced-motion: reduce) { [data-word]::after { animation: none; } }
 @media (min-width: 60.0625rem) { .float-box--sec { left: min(var(--x), calc(100% - var(--s) - 10px)); } }
+/* Narrow, stacked layouts: leave room above the content for the outlined word */
+[data-word] { padding-top: calc(min(12.5vw, 11rem) + 44px); }
+[data-word]::after { font-size: min(12.5vw, 11rem); }

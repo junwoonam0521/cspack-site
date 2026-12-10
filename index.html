@@ -629,7 +629,7 @@ document.querySelectorAll('[data-slot] img').forEach((i) => { if (i.complete && 
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const secs = [...document.querySelectorAll('[data-word]')];
   if (!still) {
-    const drift = () => { const vh = innerHeight; for (const el of secs) { const r = el.getBoundingClientRect(); if (r.bottom < 0 || r.top > vh) continue; el.style.setProperty('--py', ((r.top + r.height / 2 - vh / 2) * -0.12).toFixed(1)); } };
+    const drift = () => { const vh = innerHeight; for (const el of secs) { const r = el.getBoundingClientRect(); if (r.bottom < 0 || r.top > vh) continue; const k = (vh - r.top) / (vh + r.height); el.style.setProperty('--py', ((k - 0.5) * 36).toFixed(1)); } };
     addEventListener('scroll', () => requestAnimationFrame(drift), { passive: true }); drift();
   }
   if (matchMedia('(hover: hover)').matches) for (const el of secs) el.addEventListener('pointermove', e => { const r = el.getBoundingClientRect(); el.style.setProperty('--lx', (e.clientX - r.left) + 'px'); el.style.setProperty('--ly', (e.clientY - r.top) + 'px'); el.classList.add('is-lit'); }), el.addEventListener('pointerleave', () => el.classList.remove('is-lit'));
