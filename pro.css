@@ -144,3 +144,106 @@ h2 { font-size: var(--text-section); line-height: 1.25; }
 /* Nav: quote is the quiet action, the box maker is the main one */
 .nav__end > .btn { background: #fff; color: var(--color-blue-deep); border-color: var(--color-rule-2); }
 .nav__end > .btn:hover { background: var(--color-paper-2); border-color: var(--color-blue-deep); }
+
+/* ===== Section atmosphere below the hero: blueprint grid, soft light, outlined words ===== */
+:root { --grid: rgb(26 108 153 / 0.08); --grid-dark: rgb(255 255 255 / 0.06); --glow: rgb(35 169 216 / 0.14); }
+.products, .flutes, .quote, .process, .where { position: relative; isolation: isolate; overflow: clip; }
+
+/* Big outlined word behind each section */
+[data-word]::after { content: attr(data-word); position: absolute; z-index: -1; right: -0.04em; top: 0.12em; font: 800 clamp(5rem, 15vw, 15rem)/1 var(--font-display); letter-spacing: -0.04em; color: transparent; -webkit-text-stroke: 1.5px rgb(26 108 153 / 0.11); white-space: nowrap; pointer-events: none; user-select: none; }
+.quote[data-word]::after, .where[data-word]::after { right: auto; left: -0.04em; }
+
+/* Products: tinted field, items as white cards */
+.products { background:
+  radial-gradient(ellipse 60% 50% at 100% 0%, rgb(255 255 255 / 0) 0%, #f2f7fa 70%),
+  linear-gradient(var(--grid) 1px, transparent 1px) 0 0 / 48px 48px,
+  linear-gradient(90deg, var(--grid) 1px, transparent 1px) 0 0 / 48px 48px,
+  radial-gradient(circle at 0% 100%, var(--glow), transparent 45%),
+  #f2f7fa; }
+.rows { display: grid; gap: var(--space-md); }
+.rows > li, .rows > li:last-child { background: #fff; border: 1px solid var(--color-rule); border-radius: 10px; padding: var(--space-xl); box-shadow: 0 1px 2px rgb(15 31 46 / 0.04); transition: box-shadow var(--dur-long) var(--ease-out), translate var(--dur-long) var(--ease-out), border-color var(--dur-short) var(--ease-out); }
+.rows > li:hover { translate: 0 -3px; border-color: rgb(26 108 153 / 0.35); box-shadow: 0 18px 36px -20px rgb(15 31 46 / 0.35); }
+.rows .kind { display: inline-block; align-self: start; justify-self: start; padding: 4px 10px; border-radius: 999px; background: var(--color-sky-soft); font-size: 0.8125rem; }
+
+/* Statement: navy with a fine grid and a light from the top right */
+.statement { background:
+  radial-gradient(ellipse 50% 80% at 100% 0%, rgb(35 169 216 / 0.35), transparent 60%),
+  linear-gradient(var(--grid-dark) 1px, transparent 1px) 0 0 / 48px 48px,
+  linear-gradient(90deg, var(--grid-dark) 1px, transparent 1px) 0 0 / 48px 48px,
+  var(--color-blue-deep); }
+
+/* Flutes: blueprint grid fading in from the left */
+.flutes { background:
+  radial-gradient(ellipse 70% 90% at 0% 50%, rgb(255 255 255 / 0) 0%, var(--color-paper-2) 75%),
+  linear-gradient(var(--grid) 1px, transparent 1px) 0 0 / 32px 32px,
+  linear-gradient(90deg, var(--grid) 1px, transparent 1px) 0 0 / 32px 32px,
+  var(--color-paper-2); }
+.flute-table { background: #fff; border-radius: 0 0 8px 8px; box-shadow: 0 1px 2px rgb(15 31 46 / 0.04); }
+.flute-table th, .flute-table td { padding-inline: var(--space-md); }
+
+/* Quote: soft sky wash from the bottom left */
+.quote { background:
+  radial-gradient(circle at 0% 100%, rgb(35 169 216 / 0.18), transparent 45%),
+  radial-gradient(circle at 100% 0%, rgb(26 108 153 / 0.08), transparent 40%),
+  linear-gradient(180deg, #eef5f9, #f7fafc); }
+
+/* Process: white with a grid in the top right corner */
+.process { background:
+  radial-gradient(ellipse 55% 60% at 100% 0%, rgb(255 255 255 / 0) 0%, #fff 72%),
+  linear-gradient(var(--grid) 1px, transparent 1px) 0 0 / 48px 48px,
+  linear-gradient(90deg, var(--grid) 1px, transparent 1px) 0 0 / 48px 48px,
+  #fff; }
+.steps li { background: #fff; }
+
+/* Location: light gray with a glow behind the map */
+.where { background:
+  radial-gradient(circle at 25% 50%, rgb(35 169 216 / 0.16), transparent 40%),
+  var(--color-paper-2); }
+
+/* Contact: navy with grid and a glow from the bottom left */
+.contact { background:
+  radial-gradient(ellipse 50% 80% at 0% 100%, rgb(35 169 216 / 0.30), transparent 60%),
+  linear-gradient(var(--grid-dark) 1px, transparent 1px) 0 0 / 48px 48px,
+  linear-gradient(90deg, var(--grid-dark) 1px, transparent 1px) 0 0 / 48px 48px,
+  var(--color-blue-deep); }
+
+@media (max-width: 40rem) {
+  [data-word]::after { font-size: 5.5rem; top: 0.3em; -webkit-text-stroke-width: 1px; }
+  .rows > li, .rows > li:last-child { padding: var(--space-lg); }
+}
+@media (prefers-reduced-motion: reduce) { .rows > li:hover { translate: none; } }
+
+/* ===== More atmosphere ===== */
+/* Outlined words drift a little while scrolling */
+[data-word]::after { translate: 0 calc(var(--py, 0) * 1px); transition: translate 0.2s linear; }
+
+/* Pointer light on light sections */
+.products::before, .flutes::before, .quote::before, .process::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; opacity: 0; transition: opacity 0.4s var(--ease-out);
+  background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), rgb(35 169 216 / 0.13), transparent 70%); }
+.is-lit::before { opacity: 1; }
+
+/* Keyword ticker between flutes and quote */
+.ticker { display: flex; overflow: hidden; background: var(--color-blue); color: #fff; border-block: 1px solid rgb(255 255 255 / 0.12); }
+.ticker ul { display: flex; flex: none; gap: 0; margin: 0; padding: 0; list-style: none; animation: ticker 40s linear infinite; }
+.ticker li { display: flex; align-items: center; gap: var(--space-lg); padding: 18px 0 18px var(--space-lg); font-size: 1.0625rem; font-weight: 600; letter-spacing: -0.01em; white-space: nowrap; }
+.ticker li::after { content: ""; width: 9px; height: 9px; background: var(--color-sky); rotate: 45deg; margin-left: 0; }
+@keyframes ticker { to { transform: translateX(-100%); } }
+
+/* Blueprint drawing under the quote checklist */
+.blueprint { display: block; width: min(100%, 340px); margin-top: var(--space-xl); overflow: visible; }
+.bp-box path { fill: none; stroke: var(--color-blue); stroke-width: 1.5; stroke-linejoin: round; }
+.bp-box path:first-child { fill: rgb(255 255 255 / 0.7); }
+.bp-box .bp-tape { stroke: var(--color-sky); stroke-width: 6; opacity: 0.45; }
+.bp-dim path { fill: none; stroke: var(--color-sky); stroke-width: 1; stroke-dasharray: 4 4; }
+.blueprint text { font: 600 13px var(--font-body); fill: var(--color-blue-deep); }
+.blueprint .bp-box path { stroke-dasharray: 600; stroke-dashoffset: 600; animation: draw 2.4s var(--ease-out) forwards; animation-play-state: paused; }
+.quote .is-in ~ .blueprint .bp-box path, .blueprint.is-drawn .bp-box path { animation-play-state: running; }
+
+/* Process: a line joining the step circles, filled as you scroll */
+.steps::before, .steps::after { display: block; left: calc(1.25rem - 1px); top: calc(var(--space-lg) + 1.25rem); bottom: calc(var(--space-lg) + 1.25rem); }
+.steps::before { background: var(--color-rule); }
+.steps li { background: transparent; }
+
+@keyframes draw { to { stroke-dashoffset: 0; } }
+@media (prefers-reduced-motion: reduce) { .ticker ul { animation: none; } .blueprint .bp-box path { animation: none; stroke-dashoffset: 0; } }
+@media (max-width: 40rem) { .ticker li { font-size: 0.9375rem; padding-block: 14px; } .blueprint { width: 260px; } }

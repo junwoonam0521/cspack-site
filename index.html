@@ -123,7 +123,7 @@
   </section>
 
   <!-- Products: contents as rows -->
-  <section class="products" id="products">
+  <section class="products" id="products" data-word="PRODUCTS">
     <div class="container">
       <div class="products__head opens">
         <div><p class="eyebrow">Products</p><h2>만드는 상자</h2></div>
@@ -187,7 +187,7 @@
   </section>
 
   <!-- Flutes: photo beside rows -->
-  <section class="flutes" id="flutes">
+  <section class="flutes" id="flutes" data-word="FLUTE">
     <div class="container flutes__grid">
       <figure class="slot" data-slot="flutes" data-alt="두께와 색이 다른 골판지 원단을 겹쳐 쌓은 모습">
         <img src="images/board-flutes.jpg" width="1600" height="1200" alt="두께와 색이 다른 골판지 원단을 겹쳐 쌓은 모습" loading="lazy">
@@ -210,7 +210,9 @@
   </section>
 
   <!-- Quote form -->
-  <section class="quote" id="quote">
+  <div class="ticker" aria-hidden="true"><ul><li>A형 일반 상자</li><li>인쇄 상자</li><li>다이컷 상자</li><li>칸막이와 받침</li><li>E골</li><li>B골</li><li>A골</li><li>AB골</li><li>무인쇄 · 1도 · 2도 · 3도</li><li>안성 원곡면 공장</li></ul><ul><li>A형 일반 상자</li><li>인쇄 상자</li><li>다이컷 상자</li><li>칸막이와 받침</li><li>E골</li><li>B골</li><li>A골</li><li>AB골</li><li>무인쇄 · 1도 · 2도 · 3도</li><li>안성 원곡면 공장</li></ul></div>
+
+  <section class="quote" id="quote" data-word="QUOTE">
     <div class="container quote__grid">
       <div>
         <p class="eyebrow">Request a Quote</p><h2>견적 문의</h2>
@@ -221,6 +223,11 @@
           <li>인쇄 여부와 색 수</li>
           <li>원하는 납기</li>
         </ul>
+        <svg class="blueprint" viewBox="0 0 360 250" aria-hidden="true">
+          <g class="bp-box"><path d="M60 95 L180 45 L300 95 L180 145 Z"/><path d="M60 95 V195 L180 245 V145"/><path d="M300 95 V195 L180 245"/><path class="bp-tape" d="M120 70 L240 120"/></g>
+          <g class="bp-dim"><path d="M48 101 V201"/><path d="M42 101 H54 M42 201 H54"/><path d="M66 212 L174 257"/><path d="M312 101 L192 151" transform="translate(0,-6)"/></g>
+          <text x="20" y="155">높이</text><text x="92" y="245">가로</text><text x="262" y="128">세로</text>
+        </svg>
       </div>
       <form class="form" data-endpoint="" novalidate>
         <div class="field"><label for="q-co">회사명</label><input id="q-co" name="company" autocomplete="organization"></div>
@@ -258,7 +265,7 @@
   </section>
 
   <!-- Process: steps beside the factory -->
-  <section class="process" id="process">
+  <section class="process" id="process" data-word="PROCESS">
     <div class="container">
       <p class="eyebrow">Process</p><h2 class="opens">문의 뒤에는 이렇게 진행됩니다</h2>
       <div class="process__grid">
@@ -277,7 +284,7 @@
   </section>
 
   <!-- Location -->
-  <section class="where" id="where">
+  <section class="where" id="where" data-word="LOCATION">
     <div class="container where__grid">
       <div class="map">
         <iframe title="씨에스팩 위치 지도" src="https://maps.google.com/maps?q=%EA%B2%BD%EA%B8%B0%EB%8F%84%20%EC%95%88%EC%84%B1%EC%8B%9C%20%EC%9B%90%EA%B3%A1%EB%A9%B4%20%EC%9B%90%EC%95%94%EB%A1%9C%20142-15&z=15&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
@@ -602,5 +609,19 @@
 </script>
 <script>window.hallmarkSlots = (m) => { for (const [k, v] of Object.entries(m)) { const s = document.querySelector(`[data-slot="${k}"]`); if (!s) continue; const im = new Image(); im.src = typeof v === 'string' ? v : v.src; im.alt = (typeof v === 'object' && v.alt) || s.dataset.alt || ''; s.querySelectorAll(':scope > img').forEach((o) => o.remove()); s.prepend(im); } };
 document.querySelectorAll('[data-slot] img').forEach((i) => { if (i.complete && !i.naturalWidth) i.remove(); else i.addEventListener('error', () => i.remove(), { once: true }); });</script>
+<script>
+/* Blueprint draws itself when it comes into view */
+(() => { const b = document.querySelector('.blueprint'); if (!b) return; new IntersectionObserver((es, o) => { if (es[0].isIntersecting) { b.classList.add('is-drawn'); o.disconnect(); } }, { threshold: 0.4 }).observe(b); })();
+/* Section atmosphere: drifting outlined words and a soft light that follows the pointer */
+(() => {
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const secs = [...document.querySelectorAll('[data-word]')];
+  if (!still) {
+    const drift = () => { const vh = innerHeight; for (const el of secs) { const r = el.getBoundingClientRect(); if (r.bottom < 0 || r.top > vh) continue; el.style.setProperty('--py', ((r.top + r.height / 2 - vh / 2) * -0.12).toFixed(1)); } };
+    addEventListener('scroll', () => requestAnimationFrame(drift), { passive: true }); drift();
+  }
+  if (matchMedia('(hover: hover)').matches) for (const el of secs) el.addEventListener('pointermove', e => { const r = el.getBoundingClientRect(); el.style.setProperty('--mx', (e.clientX - r.left) + 'px'); el.style.setProperty('--my', (e.clientY - r.top) + 'px'); el.classList.add('is-lit'); }), el.addEventListener('pointerleave', () => el.classList.remove('is-lit'));
+})();
+</script>
 </body>
 </html>
