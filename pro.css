@@ -270,3 +270,15 @@ h2 { font-size: var(--text-section); line-height: 1.25; }
 /* Narrow, stacked layouts: leave room above the content for the outlined word */
 [data-word] { padding-top: calc(min(12.5vw, 11rem) + 44px); }
 [data-word]::after { font-size: min(12.5vw, 11rem); }
+
+/* ===== Section words as thin corrugated-board outlines (images/word-*.png) =====
+   Same size, place and motion as the outlined text; the image keeps em units of that font size. */
+.products[data-word]::after, .flutes[data-word]::after, .quote[data-word]::after, .process[data-word]::after, .where[data-word]::after {
+  content: ""; color: transparent; -webkit-text-stroke: 0; height: var(--wh); width: var(--ww);
+  background: var(--wimg) no-repeat 0 0 / 100% 100%;
+}
+.products { --wimg: url("images/word-products.png"); --ww: 5.4858em; --wh: 0.8438em; }
+.flutes   { --wimg: url("images/word-flute.png");    --ww: 3.054em;  --wh: 0.8295em; }
+.quote    { --wimg: url("images/word-quote.png");    --ww: 3.5028em; --wh: 0.9261em; }
+.process  { --wimg: url("images/word-process.png");  --ww: 4.4716em; --wh: 0.8438em; }
+.where    { --wimg: url("images/word-location.png"); --ww: 5.2926em; --wh: 0.8438em; }
